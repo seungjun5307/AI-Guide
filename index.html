@@ -1,4 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -542,13 +541,13 @@ h3.sub::before{content:"";width:12px;height:12px;background:var(--pop);clip-path
 <!-- ===================== 참여 기록 ===================== -->
 <section class="view" id="record" data-view="record" aria-label="연구 참여 기록" hidden>
   <div class="in page">
-    <div class="phead"><span class="say-m" data-mascot="happy"></span><span class="chap">기록</span><h2>연구 참여 기록</h2><p>연구에 참여하는 선생님만 쓰는 곳이에요. 고른 항목과 횟수, 도움 평가 점수만 이 기기에 남고, 질문과 답의 내용은 저장하지 않아요.</p></div>
+    <div class="phead"><span class="say-m" data-mascot="happy"></span><span class="chap">기록</span><h2>연구 참여 기록</h2><p>연구에 참여하는 선생님만 쓰는 곳이에요. 고른 항목과 횟수, 도움 평가 점수만 남고, 질문과 답의 내용은 저장하지 않아요.</p></div>
     <div class="work">
       <div class="card">
         <ol class="how">
           <li>처음 한 번만 연구자에게 받은 참여 코드를 적어 주세요. 예: T07</li>
-          <li>평소처럼 웹앱을 쓰면 오른쪽 기록이 저절로 쌓여요. 늘 같은 기기, 같은 브라우저로 들어와 주세요.</li>
-          <li>사후 조사 때 「기록 복사하기」를 눌러 설문의 기록 칸에 붙여넣어 주세요.</li>
+          <li>평소처럼 웹앱을 쓰면 오른쪽 기록이 저절로 쌓이고 연구 시트에도 자동 저장돼요.</li>
+          <li>오프라인이었거나 참여 코드를 나중에 적었다면 「시트로 지금 전송」을 한 번 눌러 주세요.</li>
           <li>동의하신 선생님은 사후 조사에서 AI와 나눈 대화 1~3개를 함께 낼 수 있어요. 대화창을 지우지 말고 남겨 두세요.</li>
         </ol>
         <div class="field"><label for="pcode">참여 코드 <span class="hint">· 이름 대신 받은 코드만 적어요.</span></label><input type="text" id="pcode" maxlength="12" placeholder="예: T07" autocomplete="off"></div>
@@ -556,8 +555,12 @@ h3.sub::before{content:"";width:12px;height:12px;background:var(--pop);clip-path
       </div>
       <aside class="aside"><div class="card">
         <div class="field"><label for="recBox">지금까지의 사용 기록</label><textarea id="recBox" class="mid" readonly style="min-height:320px;font-family:var(--f-mono);font-size:14px;background:var(--surface-2)"></textarea></div>
-        <div class="row"><button class="btn" id="copyRec" type="button">기록 복사하기</button><button class="btn ghost" id="clearRec" type="button">기록 지우기</button></div>
-        <p class="note">기록은 이 기기의 브라우저에만 남아요. 인터넷 사용 기록을 지우거나 다른 기기로 들어오면 처음부터 다시 쌓여요.</p>
+        <div class="row">
+          <button class="btn" id="copyRec" type="button">기록 복사하기</button>
+          <button class="btn popb" id="syncRec" type="button">시트로 지금 전송</button>
+          <button class="btn ghost" id="clearRec" type="button">기록 지우기</button>
+        </div>
+        <p class="note">기록은 이 기기의 브라우저와 연구 시트에 함께 저장돼요.</p>
       </div></aside>
     </div>
   </div>
@@ -741,7 +744,6 @@ const EXAMPLE_Q=`[나는 누구인가요]
 
 ${RULE_BLOCK}`;
 
-
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const st={track:"fix",grade:"",subj:"",level:"new",
@@ -796,6 +798,7 @@ function renderApp(){
   pills($("maker"),MAKERS,()=>st.maker,v=>{st.maker=v});
   chipList($("stageChips"),STAGES,i=>st.stage===i,i=>{st.stage=i;st.diag=STAGES[i].d;st.scope=STAGES[i].p;refresh()});
 }
+
 /* ---------- 1장 ②③ ---------- */
 function renderDiagScope(){
   chipList($("diagChips"),DIAG,i=>st.diag===i,i=>{st.diag=st.diag===i?null:i;refresh()},x=>x.t);
@@ -1039,18 +1042,105 @@ $("restart").onclick=()=>{
   location.hash="ready";
 };
 
-/* ---------- 연구 참여 기록 (이 기기에만, 질문 내용은 저장하지 않음) ---------- */
+/* ---------- 연구 참여 기록 + 구글 시트 백엔드 연동 ---------- */
+const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwmy793CXfkFKYmIjOOp6NmPTLMDD4NbygmpXT0jhPsU-sbfVIckup72_QSQxlceBw2/exec";
+
 const LKEY="ai-question-guide-log";
 let LOG={code:"",ev:[],ai:[]};
 try{const o=JSON.parse(localStorage.getItem(LKEY));if(o&&Array.isArray(o.ev))LOG={code:String(o.code||""),ev:o.ev,ai:Array.isArray(o.ai)?o.ai:[]}}catch(e){}
 const AIS=["ChatGPT","Gemini","뤼튼","Claude","Copilot","기타"];
+
 function saveLog(){try{localStorage.setItem(LKEY,JSON.stringify(LOG))}catch(e){}}
 function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-function logEvent(k,extra){LOG.ev.push(Object.assign({},extra||{},{d:today(),k}));if(LOG.ev.length>3000)LOG.ev=LOG.ev.slice(-3000);saveLog();renderRecord()}
+
+// URL 파라미터(?code=T01)로 접속 시 참여 코드 자동 입력 및 저장
+try {
+  const urlCode = new URLSearchParams(location.search).get("code");
+  if (urlCode && urlCode.trim()) {
+    LOG.code = urlCode.trim().toUpperCase().slice(0, 12);
+    saveLog();
+  }
+} catch (e) {}
+
+// 구글 스프레드시트로 비동기 전송하는 함수
+function sendToSheet(kind, extra, dateStr) {
+  if (!GAS_WEBAPP_URL || GAS_WEBAPP_URL.includes("여기에_배포한")) return;
+
+  const eventMap = {
+    q: "1장_질문복사",
+    f: "2장_다시묻기복사",
+    v: "3장_확인질문복사",
+    e: "3장_도움평가저장",
+    sync: "수동전체동기화"
+  };
+
+  let trackLabel = "";
+  let targetLabel = "";
+  let diagLabel = "";
+  let scopeOrStratLabel = "";
+  let evalScores = "";
+  let wroteSelfDid = "";
+
+  if (kind === "q") {
+    const isApp = extra.t === "a";
+    trackLabel = isApp ? "웹앱 만들기" : "막힌 문제 해결";
+    targetLabel = isApp
+      ? (APPS[extra.a] ? APPS[extra.a].n : "")
+      : (SITS[extra.s] ? `${S_GROUPS[SITS[extra.s].g]} > ${SITS[extra.s].n}` : "");
+    diagLabel = extra.x != null && DIAG[extra.x] ? DIAG[extra.x].t : "미선택";
+    const scList = isApp ? SCOPE_APP : SCOPE_FIX;
+    scopeOrStratLabel = extra.p != null && scList[extra.p] ? scList[extra.p].n : "미선택";
+  } else if (kind === "f") {
+    scopeOrStratLabel = extra.s != null && STRATS[extra.s] ? STRATS[extra.s].t : "직접 작성";
+  } else if (kind === "e") {
+    trackLabel = extra.t === "a" ? "웹앱 만들기" : "막힌 문제 해결";
+    scopeOrStratLabel = extra.s == null ? "다시 묻기 없음" : (extra.s === -1 ? "직접 씀" : (STRATS[extra.s] ? STRATS[extra.s].t : ""));
+    evalScores = Array.isArray(extra.r) ? extra.r.join("/") : "";
+    wroteSelfDid = extra.w ? "작성함" : "미작성";
+  }
+
+  const chkCount = CHECKS.filter((_, i) => $("chk" + i) && $("chk" + i).checked).length;
+
+  const payload = {
+    code: LOG.code || "미입력",
+    date: dateStr,
+    kind: kind,
+    eventLabel: eventMap[kind] || kind,
+    trackLabel: trackLabel,
+    targetLabel: targetLabel,
+    diagLabel: diagLabel,
+    scopeOrStratLabel: scopeOrStratLabel,
+    evalScores: evalScores,
+    wroteSelfDid: wroteSelfDid,
+    aiUsed: LOG.ai.join(", "),
+    checkCount: `${chkCount}/${CHECKS.length}`,
+    rawExtra: extra
+  };
+
+  fetch(GAS_WEBAPP_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload)
+  }).catch(() => {
+    // 오프라인 상태여도 localStorage에는 이미 저장되었으므로 에러를 무시합니다.
+  });
+}
+
+function logEvent(k,extra){
+  const d = today();
+  LOG.ev.push(Object.assign({},extra||{},{d,k}));
+  if(LOG.ev.length>3000)LOG.ev=LOG.ev.slice(-3000);
+  saveLog();
+  renderRecord();
+  sendToSheet(k, extra || {}, d);
+}
+
 function renderAIs(){
   $("aiUsed").innerHTML=AIS.map(a=>`<button type="button" aria-pressed="${LOG.ai.includes(a)}">${esc(a)}</button>`).join("");
   $("aiUsed").querySelectorAll("button").forEach(b=>b.onclick=()=>{const a=b.textContent;LOG.ai=LOG.ai.includes(a)?LOG.ai.filter(x=>x!==a):AIS.filter(x=>x===a||LOG.ai.includes(x));saveLog();renderAIs();renderRecord()});
 }
+
 function renderRecord(){
   if(!$("recBox"))return;
   const ev=LOG.ev,days=[...new Set(ev.map(e=>e.d))].sort();
@@ -1077,12 +1167,23 @@ function renderRecord(){
     `주로 쓴 AI: ${LOG.ai.length?LOG.ai.join(", "):"(아직 고르지 않음)"}`
   ].join("\n");
 }
+
 $("pcode").value=LOG.code;
 $("pcode").addEventListener("input",()=>{LOG.code=$("pcode").value.trim().toUpperCase();saveLog();renderRecord()});
+
 $("copyRec").onclick=()=>{
   if(!LOG.code){toast("먼저 참여 코드를 적어 주세요.");$("pcode").focus();return}
   copyText($("recBox").value,$("recBox"),"기록을 복사했어요. 사후 조사 설문의 기록 칸에 붙여넣어 주세요.");
 };
+
+if($("syncRec")){
+  $("syncRec").onclick=()=>{
+    if(!LOG.code){toast("먼저 참여 코드를 적어 주세요.");$("pcode").focus();return}
+    sendToSheet("sync", { totalEvents: LOG.ev.length, summary: $("recBox").value }, today());
+    toast("연구 기록을 구글 시트로 전송했어요!");
+  };
+}
+
 let clearT=null;
 $("clearRec").onclick=()=>{
   const b=$("clearRec");
@@ -1090,7 +1191,6 @@ $("clearRec").onclick=()=>{
   clearTimeout(clearT);clearT=null;b.textContent="기록 지우기";
   LOG.ev=[];saveLog();renderRecord();toast("사용 기록을 지웠어요. 참여 코드는 그대로 두었어요.");
 };
-
 
 /* ---------- 홈페이지 화면 전환·그림·글자 크기 ---------- */
 const VIEWS=["home","ready","step1","step2","step3","help","record"];
@@ -1117,7 +1217,7 @@ function route(){
 document.querySelectorAll("a[data-anchor]").forEach(a=>a.addEventListener("click",()=>{pendingAnchor=a.dataset.anchor;if(location.hash===a.getAttribute("href"))route()}));
 window.addEventListener("hashchange",route);
 function renderStations(){
-  const first=st.done.indexOf(false),lab=["지금 할 차례","아직이에요","해냈어요"];
+  const first=st.done.indexOf(false);
   [1,2,3].forEach(n=>{const el=$("stn"+n);if(!el)return;const on=st.done[n-1],now=!on&&first===n-1;
     el.classList.toggle("on",on);el.classList.toggle("now",now);el.querySelector(".state").textContent=on?"✓ 해냈어요":now?"지금 할 차례":"아직이에요"});
   $("ctaGo").textContent=first===-1?"세 장 모두 해냈어요 · 다시 보기":first===0?"1장 바로 펼치기":`${first+1}장 이어서 하기`;
@@ -1135,5 +1235,3 @@ refresh();renderStrats();renderVerify();renderEvals();renderWords();renderAIs();
 </script>
 </body>
 </html>
-
-</body></html>
