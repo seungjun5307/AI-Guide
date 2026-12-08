@@ -1,0 +1,1139 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 단계별 질문 가이드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Nanum+Gothic+Coding:wght@400;700&display=swap">
+<style>
+/* VOICE  다정한 그림책 선배 교사. 겁먹은 초보 교사에게 말 걸듯.
+   IDEA   교무실 책상 위에 펼친 ‘질문 그림책’ — 표지(홈) 한 장, 각 장(1·2·3)이 한 쪽씩.
+   PICTURE 홈: 노트북 화면 속 세 개의 말풍선이 차례로 켜지는 책상 장면 + 길잡이 선생님.
+   COLOUR 초록 바탕색(지배) · 하늘빛 종이(보조) · 비비드 핑크(지금 할 일에만).
+   TYPE   Jua 제목 · Gowun Dodum 본문 · Nanum Gothic Coding 질문 상자. LAYOUT 넓은 화면에서 작업 + 오른쪽 고정 미리보기. */
+:root{color-scheme:light dark;
+--bg:light-dark(#eef6f0,#0f1512);--surface:light-dark(#fff,#16201a);--surface-2:light-dark(#f6faf6,#1b2720);--sky:light-dark(#e3f2ea,#14261c);
+--ink:light-dark(#1c2a21,#e4eee7);--muted:light-dark(#53645a,#9aaca0);--line:light-dark(#d4e2d8,#2b3a31);
+--accent:light-dark(#2f9e63,#4cc485);--accent-soft:light-dark(#e1f2e7,#1b3426);--accent-ink:light-dark(#1b6a40,#93e2b6);--on-accent:light-dark(#fff,#0d1a12);
+--deep:light-dark(#174d31,#0b2a1a);--on-deep:#f2fbf5;
+--pop:light-dark(#ff3d7f,#ff5c93);--pop-soft:light-dark(#ffe6ef,#3a1626);--pop-ink:light-dark(#c2185b,#ff9bbd);--on-pop:light-dark(#fff,#1a0710);
+--star:light-dark(#e2a300,#f2c14e);--shadow:0 16px 36px -26px rgba(23,77,49,.6);
+--f-display:"Jua","Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--f-body:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--f-mono:"Nanum Gothic Coding","D2Coding",ui-monospace,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--f-body);overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3{font-family:var(--f-display);font-weight:400;text-wrap:balance;margin:0;line-height:1.15}
+p{margin:0}button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
+:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
+.in{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- 길잡이 선생님(그림 파일이 없을 때 쓰는 기본 그림) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="tgCardigan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4cc485"/><stop offset="1" stop-color="#2f9e63"/></linearGradient>
+    <radialGradient id="tgFace" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#ffe6d3"/><stop offset="1" stop-color="#f6c9a8"/></radialGradient>
+  </defs>
+  <symbol id="guide" viewBox="0 0 120 120">
+    <path d="M18 120c3-22 20-35 42-35s39 13 42 35z" fill="url(#tgCardigan)"/>
+    <path d="M47 86l13 20 13-20z" fill="#fff"/><path d="M53 92l7 5 7-5-3 9h-8z" fill="#ff3d7f"/>
+    <rect x="53" y="74" width="14" height="14" rx="6" fill="#f6c9a8"/>
+    <path d="M28 60c-3-25 12-42 32-42s35 17 32 42c-1 10-4 18-8 22 1-12 0-24-4-30-12 6-30 6-44-2-4 6-5 18-4 32-4-4-7-12-8-22z" fill="#4a3426"/>
+    <ellipse cx="60" cy="58" rx="26" ry="27" fill="url(#tgFace)"/>
+    <path d="M34 50c6-14 18-20 30-19 9 1 17 6 22 16-10-3-20-9-26-15-6 9-15 15-26 18z" fill="#4a3426"/>
+    <circle cx="49" cy="61" r="9.5" fill="#fff" opacity=".35" stroke="#1c2a21" stroke-width="2.4"/><circle cx="71" cy="61" r="9.5" fill="#fff" opacity=".35" stroke="#1c2a21" stroke-width="2.4"/>
+    <path d="M58.5 60q1.5-2 3 0" stroke="#1c2a21" stroke-width="2.4" fill="none"/>
+    <ellipse cx="49" cy="62" rx="3.8" ry="4.8" fill="#1c2a21"/><ellipse cx="71" cy="62" rx="3.8" ry="4.8" fill="#1c2a21"/>
+    <circle cx="50.4" cy="60.2" r="1.5" fill="#fff"/><circle cx="72.4" cy="60.2" r="1.5" fill="#fff"/>
+    <ellipse cx="41" cy="72" rx="5" ry="3" fill="#ff3d7f" opacity=".45"/><ellipse cx="79" cy="72" rx="5" ry="3" fill="#ff3d7f" opacity=".45"/>
+    <path d="M53 74q7 6 14 0" stroke="#1c2a21" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <path d="M92 104c4-10 8-20 10-30" stroke="url(#tgCardigan)" stroke-width="9" stroke-linecap="round" fill="none"/>
+    <circle cx="102" cy="70" r="6" fill="#f6c9a8"/><path d="M102 64l2-10" stroke="#e2a300" stroke-width="3" stroke-linecap="round"/>
+    <path d="M104 46l2.4 5.6 5.6 2.4-5.6 2.4-2.4 5.6-2.4-5.6-5.6-2.4 5.6-2.4z" fill="#ff3d7f"/>
+    <path d="M18 34l1.8 4.2 4.2 1.8-4.2 1.8-1.8 4.2-1.8-4.2-4.2-1.8 4.2-1.8z" fill="#e2a300"/>
+  </symbol>
+</svg>
+
+<!-- ===== 상단 메뉴 ===== -->
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:14px;min-height:68px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;flex:none}
+.brand .m{width:40px;height:40px;border-radius:50%;background:var(--accent-soft);overflow:hidden;display:grid;place-items:center}
+.brand .m svg,.brand .m img{width:40px;height:40px;object-fit:cover}
+.brand b{font-family:var(--f-display);font-weight:400;font-size:19px;color:var(--accent-ink)}
+.nav{flex:1;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:6px}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;font-size:15.5px;padding:8px 13px;border-radius:999px;color:var(--ink);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.nav a:hover{background:var(--accent-soft)}
+.nav a .n{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-display);font-size:13px;background:var(--surface-2);border:1px solid var(--line)}
+.nav a.on .n{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.nav a.now .n{background:var(--pop);color:var(--on-pop);border-color:var(--pop)}
+.nav a[aria-current=page]{background:var(--deep);color:var(--on-deep)}
+.nav a[aria-current=page] .n:not(.x){color:var(--ink)}
+.nav a.on[aria-current=page] .n,.nav a.now[aria-current=page] .n{color:#fff}
+.tools{display:flex;align-items:center;gap:6px;flex:none}
+.fs{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.fs button{border:0;background:var(--surface);padding:6px 10px;min-height:36px;font-family:var(--f-display)}
+.fs button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.restart{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 12px;font-size:14px;min-height:36px}
+@media(max-width:900px){.top .in{flex-wrap:wrap;gap:4px 10px;padding-block:6px}.nav{order:3;flex-basis:100%}.brand b{font-size:17px}}
+@media(max-width:480px){.restart{display:none}}
+</style>
+<header class="top">
+  <div class="in">
+    <a class="brand" href="#home" aria-label="홈으로"><span class="m" data-mascot="wave"></span><b>AI 단계별 질문 가이드</b></a>
+    <nav class="nav" aria-label="웹앱 메뉴">
+      <a href="#home" data-to="home">홈</a>
+      <a href="#ready" data-to="ready">준비</a>
+      <a href="#step1" data-to="step1" id="slot1"><span class="n">1</span>이해하기</a>
+      <a href="#step2" data-to="step2" id="slot2"><span class="n">2</span>다시 묻기</a>
+      <a href="#step3" data-to="step3" id="slot3"><span class="n">3</span>확인하기</a>
+      <a href="#help" data-to="help">처음이라면</a>
+      <a href="#record" data-to="record">참여 기록</a>
+    </nav>
+    <div class="tools">
+      <div class="fs" role="group" aria-label="글자 크기"><button type="button" data-fs="1" aria-pressed="true" aria-label="글자 보통">가</button><button type="button" data-fs="1.12" aria-pressed="false" aria-label="글자 크게" style="font-size:18px">가</button><button type="button" data-fs="1.25" aria-pressed="false" aria-label="글자 아주 크게" style="font-size:21px">가</button></div>
+      <button class="restart" id="restart" type="button">처음부터 다시</button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== 공통 부품 ===== -->
+<style>
+#views{zoom:var(--fsz,1)}
+.view{animation:rise .35s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.page{padding-block:clamp(24px,4vw,48px) 64px;display:flex;flex-direction:column;gap:22px}
+.phead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;align-items:center}
+.phead .say-m{grid-row:span 3;width:88px;height:88px;border-radius:50%;background:var(--surface);border:1px solid var(--line);overflow:hidden;display:grid;place-items:center;box-shadow:var(--shadow)}
+.phead .say-m svg,.phead .say-m img{width:84px;height:84px;object-fit:cover}
+.chap{justify-self:start;font-family:var(--f-display);font-size:15px;color:var(--on-accent);background:var(--accent);padding:3px 14px;border-radius:999px 999px 999px 6px}
+.phead h2{font-size:clamp(28px,3.6vw,40px)}
+.phead p{color:var(--muted);max-width:70ch}
+.theory{font-size:14.5px;color:var(--accent-ink);background:var(--accent-soft);border-radius:12px;padding:8px 14px;max-width:none}
+.theory b{font-weight:700}
+.work{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:start}
+.aside{position:sticky;top:92px;display:flex;flex-direction:column;gap:12px}
+@media(max-width:1060px){.work{grid-template-columns:minmax(0,1fr)}.aside{position:static}}
+@media(max-width:600px){.phead{grid-template-columns:minmax(0,1fr)}.phead .say-m{display:none}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--shadow)}
+.card.tint{background:var(--surface-2)}
+.bubble{background:var(--pop-soft);border-radius:4px 16px 16px 16px;padding:10px 14px;font-size:16px}
+.bubble b{color:var(--pop-ink)}
+.lens{border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px;background:var(--surface)}
+.lens-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.lens-no{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-display);background:var(--surface);border:1.5px solid var(--accent);color:var(--accent-ink)}
+.lens.ok .lens-no{background:var(--accent);color:var(--on-accent)}
+.lens-head h3{font-size:21px}
+.lens-head .gq{flex-basis:100%;font-size:15.5px;color:var(--pop-ink)}
+.lens-head .gq::before{content:"스스로 묻기 · ";font-size:13px;color:var(--muted)}
+#fixPane,#appPane{display:flex;flex-direction:column;gap:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 15px;min-height:40px;font-size:15px;display:inline-flex;gap:6px;align-items:center}
+.tab .n{color:var(--muted);font-family:var(--f-mono);font-size:13px}
+.tab[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.tab[aria-selected=true] .n{color:var(--on-accent)}
+.tab .dot{width:7px;height:7px;border-radius:50%;background:var(--pop)}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.chips.small{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.chip{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:2px;min-height:60px;transition:border-color .15s,transform .15s}
+.chip:hover{border-color:var(--accent);transform:translateY(-1px)}
+.chip .k{font-size:16.5px;font-weight:700}
+.chip .s{font-size:13.5px;color:var(--muted)}
+.chip .t{align-self:flex-start;font-size:12px;color:var(--pop-ink);background:var(--pop-soft);border-radius:999px;padding:0 8px}
+.chip[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent)}
+.chip[aria-pressed=true] .k{color:var(--accent-ink)}
+.detail{border-top:1px dashed var(--line);padding-top:12px;display:flex;flex-direction:column;gap:8px}
+.detail .lead{color:var(--accent-ink)}
+.detail .lead b{font-family:var(--f-display);font-weight:400;font-size:18px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:15.5px;margin:0}
+.kv dt{color:var(--accent-ink);font-weight:700}.kv dd{margin:0}
+.empty{color:var(--muted);font-size:15.5px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field label,.field .lab{font-weight:700;font-size:16px}
+.hint{font-size:14px;color:var(--muted);font-weight:400}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+input[type=text],textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+input[type=text]:focus,textarea:focus{border-color:var(--accent);outline:none}
+textarea{line-height:1.75;resize:vertical;border-radius:14px;padding:14px}
+textarea.big{font-family:var(--f-mono);font-size:15px;min-height:440px;background:var(--surface-2)}
+textarea.mid{min-height:120px}
+.mini{display:flex;flex-wrap:wrap;gap:8px}
+.mini button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;min-height:40px;font-size:15px}
+.mini button[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.modes,.tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.mode{text-align:left;border:2px solid var(--line);background:var(--surface);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.mode b{font-family:var(--f-display);font-weight:400;font-size:19px}.mode span{font-size:14.5px;color:var(--muted)}
+.mode[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}
+.track{text-align:left;border:2px solid var(--line);background:var(--surface);border-radius:20px;padding:18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;transition:transform .2s,border-color .2s}
+.track:hover{transform:translateY(-2px);border-color:var(--accent)}
+.track .ic{grid-row:span 2;width:60px;height:60px;border-radius:18px;display:grid;place-items:center;background:var(--accent-soft)}
+.track .ic svg{width:34px;height:34px}
+.track b{font-family:var(--f-display);font-weight:400;font-size:23px}.track span{font-size:15px;color:var(--muted)}
+.track[aria-pressed=true]{border-color:var(--pop);background:var(--pop-soft)}
+.track[aria-pressed=true] .ic{background:var(--pop);color:var(--on-pop)}
+.anatomy{display:flex;flex-wrap:wrap;gap:6px}
+.anatomy span{font-size:13.5px;border-radius:999px;padding:3px 11px;background:var(--surface-2);border:1px solid var(--line)}
+.anatomy span.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.go{border:none;background:linear-gradient(90deg,var(--accent),var(--accent) 70%,var(--pop));color:var(--on-accent);font-family:var(--f-display);font-size:23px;padding:15px 20px;border-radius:16px;width:100%;box-shadow:0 10px 20px -14px var(--accent)}
+.go[aria-disabled=true]{opacity:.5;cursor:not-allowed}
+.go-note{text-align:center;color:var(--muted);font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);border-radius:12px;padding:10px 18px;font-size:16px;font-weight:700;text-decoration:none}
+.btn.ghost{background:var(--surface);color:var(--accent-ink)}
+.btn.popb{background:var(--pop);border-color:var(--pop);color:var(--on-pop)}
+.note{font-size:15px;color:var(--muted)}
+details.paste{border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--surface)}
+details.paste summary{cursor:pointer;font-weight:700}
+ol.how{margin:0;padding:12px 14px;list-style:none;counter-reset:h;background:var(--surface-2);border-radius:14px;display:flex;flex-direction:column;gap:6px}
+ol.how li{counter-increment:h;position:relative;padding-left:36px;font-size:16px}
+ol.how li::before{content:counter(h);position:absolute;left:0;top:2px;width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);font-family:var(--f-mono);font-weight:700;font-size:13px;display:grid;place-items:center}
+details.paste ol.how{margin-top:10px}
+kbd{font-family:var(--f-mono);font-size:14px;background:var(--surface);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 6px}
+.next{border:1.5px solid var(--pop);background:var(--pop-soft);border-radius:16px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.next p{color:var(--pop-ink);flex:1 1 220px}
+.pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:18px}
+h3.sub{font-size:21px;display:flex;align-items:center;gap:8px}
+h3.sub::before{content:"";width:12px;height:12px;background:var(--pop);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+</style>
+
+<main id="views">
+
+<!-- ===================== 홈 ===================== -->
+<style>
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--sky),var(--bg));border-bottom:1px solid var(--line)}
+.hero .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .bgimg+.shade{position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--surface) 92%,transparent) 0,color-mix(in srgb,var(--surface) 70%,transparent) 48%,transparent 80%)}
+.hero .in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;align-items:center;padding-block:clamp(30px,5vw,64px)}
+.hero h1{font-size:clamp(40px,5.6vw,64px);color:var(--deep);line-height:1.05}
+:root[data-theme=dark] .hero h1{color:var(--accent-ink)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero h1{color:var(--accent-ink)}}
+.hero h1 em{font-style:normal;color:var(--pop)}
+.hero .txt{display:flex;flex-direction:column;gap:16px}
+.ribbon{align-self:flex-start;font-size:14px;color:var(--pop-ink);background:var(--surface);border:1.5px solid var(--pop);padding:4px 12px;border-radius:999px}
+.hero .lead{font-size:18px;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.cta .btn{font-size:18px;padding:12px 22px;border-radius:14px}
+.pill{align-self:flex-start;display:inline-flex;gap:8px;align-items:center;font-size:14.5px;background:var(--surface);border:1px solid var(--line);padding:6px 14px;border-radius:999px}
+.pill i{width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.scene{position:relative;aspect-ratio:5/4;max-width:100%}
+.scene>svg.desk{position:absolute;inset:0;width:100%;height:100%}
+.scene .host{position:absolute;right:-2%;bottom:0;width:36%;aspect-ratio:1;filter:drop-shadow(0 14px 16px rgba(23,77,49,.25))}
+.scene .host svg,.scene .host img{width:100%;height:100%;object-fit:contain}
+.scene .hi{position:absolute;right:30%;bottom:30%;background:var(--surface);border:1.5px solid var(--pop);border-radius:16px 16px 4px 16px;padding:8px 12px;font-size:15px;box-shadow:var(--shadow);max-width:15em}
+.lit{animation:lit 6s infinite}
+.lit.b{animation-delay:2s}.lit.c{animation-delay:4s}
+@keyframes lit{0%,100%{opacity:.35}12%,30%{opacity:1}}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}.scene{max-width:560px}}
+.band{padding-block:clamp(32px,5vw,60px)}
+.band h2{font-size:clamp(28px,3.4vw,38px)}
+.band .sub{color:var(--muted);margin-top:6px;max-width:64ch}
+.route{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px;position:relative}
+.route::before{content:"";position:absolute;left:8%;right:8%;top:46px;border-top:3px dashed var(--line);z-index:0}
+.stn{position:relative;z-index:1;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow);text-decoration:none;transition:transform .2s,border-color .2s}
+.stn:hover{transform:translateY(-3px);border-color:var(--accent)}
+.stn .no{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-display);font-size:26px;background:var(--surface-2);border:2px solid var(--line);color:var(--muted)}
+.stn.now{border:2px solid var(--pop)}.stn.now .no{background:var(--pop);color:var(--on-pop);border-color:var(--pop)}
+.stn.on .no{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.stn h3{font-size:25px}
+.stn .model{font-size:13.5px;color:var(--accent-ink);background:var(--accent-soft);border-radius:999px;padding:2px 10px;align-self:flex-start}
+.stn ul{margin:0;padding-left:18px;font-size:15.5px;color:var(--muted)}
+.stn .state{margin-top:auto;font-size:14.5px;font-weight:700;color:var(--pop-ink)}
+.stn.on .state{color:var(--accent-ink)}
+@media(max-width:860px){.route{grid-template-columns:minmax(0,1fr)}.route::before{display:none}}
+.dark{background:var(--deep);color:var(--on-deep)}
+.dark .sub{color:color-mix(in srgb,var(--on-deep) 75%,transparent)}
+.versus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.vs{border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:8px;background:color-mix(in srgb,var(--on-deep) 8%,transparent);border:1px solid color-mix(in srgb,var(--on-deep) 18%,transparent)}
+.vs small{font-size:14px;opacity:.8}.vs b{font-family:var(--f-display);font-weight:400;font-size:24px}
+.vs q{quotes:none;font-size:17px;background:color-mix(in srgb,var(--on-deep) 10%,transparent);border-radius:12px;padding:10px 14px}
+.vs.no q{text-decoration:line-through;text-decoration-color:var(--pop);text-decoration-thickness:2px;opacity:.75}
+.vs.yes{background:var(--surface);color:var(--ink);border:3px solid var(--pop)}
+.vs.yes q{background:var(--accent-soft);color:var(--ink)}
+.vs .why{font-size:15px;opacity:.85}
+@media(max-width:700px){.versus{grid-template-columns:minmax(0,1fr)}}
+.video{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px;align-items:center;margin-top:22px}
+.video video{width:100%;border-radius:20px;background:#000;aspect-ratio:16/9;box-shadow:var(--shadow)}
+@media(max-width:860px){.video{grid-template-columns:minmax(0,1fr)}}
+.kit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+.kit a{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;text-decoration:none;display:flex;flex-direction:column;gap:6px;transition:transform .2s,border-color .2s}
+.kit a:hover{transform:translateY(-2px);border-color:var(--accent)}
+.kit .ic{width:48px;height:48px;border-radius:14px;background:var(--accent-soft);display:grid;place-items:center}
+.kit .ic svg{width:26px;height:26px;stroke:var(--accent-ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.kit b{font-family:var(--f-display);font-weight:400;font-size:20px}.kit span{font-size:14.5px;color:var(--muted)}
+@media(max-width:900px){.kit{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.foot{border-top:1px solid var(--line);padding-block:24px;color:var(--muted);font-size:14px}
+.foot .in{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
+</style>
+<section class="view" id="home" data-view="home" aria-label="홈">
+  <div class="hero">
+    <img class="bgimg" id="heroBg" alt="" hidden><div class="shade"></div>
+    <div class="in">
+      <div class="txt">
+        <span class="ribbon">초등교사용 · 디지털 도구가 막힐 때 펼치는 질문 그림책</span>
+        <h1>AI에게 <em>어떻게</em><br>물어볼까요?</h1>
+        <p class="lead">설정 메뉴가 안 보일 때, 수업에 쓸 퀴즈 게임을 만들고 싶을 때. 막힌 곳을 고르기만 하면 AI에게 보낼 질문이 만들어져요. <b>이해하기 → 다시 묻기 → 확인하기</b> 세 장만 넘기면 돼요.</p>
+        <div class="cta"><a class="btn popb" href="#ready" id="ctaStart">지금 시작하기</a><a class="btn ghost" href="#step1" id="ctaGo">1장 바로 펼치기</a></div>
+        <span class="pill"><i></i>만든 질문을 평소 쓰는 AI(ChatGPT, Gemini, 뤼튼 등)에 붙여넣어 써요</span>
+      </div>
+      <div class="scene" aria-label="노트북 화면 속 세 말풍선과 길잡이 선생님 그림">
+        <svg class="desk" viewBox="0 0 500 400" aria-hidden="true">
+          <defs><linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef7f1"/></linearGradient></defs>
+          <circle cx="400" cy="70" r="46" fill="#ffe6ef"/><circle cx="70" cy="110" r="30" fill="#e1f2e7"/>
+          <rect x="20" y="318" width="460" height="16" rx="8" fill="#b8d6c3"/>
+          <rect x="70" y="60" width="300" height="200" rx="16" fill="#1c2a21"/>
+          <rect x="82" y="72" width="276" height="176" rx="8" fill="url(#scr)"/>
+          <path d="M40 300h360l-24-40H64z" fill="#2b3a31"/><rect x="40" y="300" width="360" height="18" rx="6" fill="#1c2a21"/>
+          <g class="lit"><rect x="96" y="86" width="170" height="40" rx="12" fill="#e1f2e7"/><circle cx="114" cy="106" r="11" fill="#2f9e63"/><text x="114" y="111" font-size="13" text-anchor="middle" fill="#fff" font-family="Jua,sans-serif">1</text><rect x="132" y="98" width="110" height="7" rx="3.5" fill="#2f9e63" opacity=".55"/><rect x="132" y="110" width="76" height="7" rx="3.5" fill="#2f9e63" opacity=".35"/></g>
+          <g class="lit b"><rect x="160" y="138" width="184" height="40" rx="12" fill="#ffe6ef"/><circle cx="326" cy="158" r="11" fill="#ff3d7f"/><text x="326" y="163" font-size="13" text-anchor="middle" fill="#fff" font-family="Jua,sans-serif">2</text><rect x="174" y="150" width="120" height="7" rx="3.5" fill="#c2185b" opacity=".45"/><rect x="174" y="162" width="88" height="7" rx="3.5" fill="#c2185b" opacity=".3"/></g>
+          <g class="lit c"><rect x="96" y="190" width="170" height="40" rx="12" fill="#e1f2e7"/><circle cx="114" cy="210" r="11" fill="#2f9e63"/><path d="M108 210l4 4 8-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="132" y="202" width="104" height="7" rx="3.5" fill="#2f9e63" opacity=".55"/><rect x="132" y="214" width="64" height="7" rx="3.5" fill="#2f9e63" opacity=".35"/></g>
+          <rect x="400" y="262" width="40" height="56" rx="8" fill="#ff3d7f"/><path d="M440 274c14 0 14 26 0 26" stroke="#ff3d7f" stroke-width="6" fill="none"/>
+          <path d="M30 318c0-30 8-60 22-74M52 318c0-26-4-50-16-62M44 318c4-28 16-48 32-54" stroke="#2f9e63" stroke-width="6" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div class="host" data-mascot="wave"></div>
+        <p class="hi">막힌 곳만 골라 주세요. 질문은 제가 같이 만들어요!</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="band"><div class="in">
+    <h2>세 장이면 충분해요</h2>
+    <p class="sub">도움 요청 과정(막힘 인식 → 도움 유형 선택 → 요청 → 도움의 평가)을 선생님이 따라 하기 쉬운 세 단계로 나눴어요. 지금 할 차례인 장은 분홍색으로 빛나요.</p>
+    <div class="route">
+      <a class="stn" href="#step1" id="stn1"><span class="no">1</span><h3>이해하기</h3><span class="model">막힘 인식 · 도움 유형 선택</span><ul><li>지금 막힌 곳 고르기</li><li>막힌 이유 찾기</li><li>부탁할 도움의 크기 정하기</li></ul><span class="state">지금 할 차례</span></a>
+      <a class="stn" href="#step2" id="stn2"><span class="no">2</span><h3>다시 묻기</h3><span class="model">요청과 조정</span><ul><li>AI의 답에서 아쉬운 점 찾기</li><li>다섯 가지 전략 중 하나 고르기</li><li>같은 대화창에 이어서 묻기</li></ul><span class="state">아직이에요</span></a>
+      <a class="stn" href="#step3" id="stn3"><span class="no">3</span><h3>확인하기</h3><span class="model">도움의 평가</span><ul><li>AI에게 확인 질문하기</li><li>받은 도움 평가하기</li><li>수업 전에 직접 확인하기</li></ul><span class="state">아직이에요</span></a>
+    </div>
+  </div></div>
+
+  <div class="band dark"><div class="in">
+    <h2>어떻게 묻느냐가 답을 바꿔요</h2>
+    <p class="sub">답만 대신 받아 가는 질문은 지금 막힌 문제를 풀어 주지 못할 때가 많아요. 막힌 곳을 밝히고 필요한 만큼만 부탁하면 바로 쓸 수 있는 도움이 와요.</p>
+    <div class="versus">
+      <div class="vs no"><small>답만 빨리 받는 질문</small><b>실행적 도움 요청</b><q id="vsNo">패들렛 사용법 알려 줘.</q><p class="why">설명이 길고 넓어서, 내가 막힌 바로 그 지점을 찾기 어려워요.</p></div>
+      <div class="vs yes"><small>막힌 곳을 알고 필요한 만큼 부탁하는 질문</small><b>도구적 도움 요청</b><q id="vsYes">패들렛에서 학생 댓글 기능을 켜고 싶은데 설정 위치를 모르겠어요. 다음 한 단계만 알려 주세요.</q><p class="why">한 번에 감당할 만큼만 받으니, 따라 하고 다시 묻기 쉬워요.</p></div>
+    </div>
+    <div class="video" id="videoWrap" hidden>
+      <video id="introVideo" controls preload="metadata" playsinline></video>
+      <div><h3 style="font-size:26px">1분 영상으로 먼저 보기</h3><p class="sub">한 선생님이 막힌 문제를 세 장으로 해결하는 과정을 짧게 보여 드려요.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>언제든 펼쳐 보세요</h2>
+    <div class="kit">
+      <a href="#help"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg></span><b>AI가 처음이라면</b><span>마음이 편해지는 여덟 가지</span></a>
+      <a href="#help" data-anchor="words"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h11a4 4 0 0 1 4 4v10H8a4 4 0 0 1-4-4z"/><path d="M8 9h7M8 13h5"/></svg></span><b>낱말 풀이</b><span>프롬프트, 링크, 클라우드…</span></a>
+      <a href="#step3" data-anchor="checkCard"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg></span><b>수업 전 확인표</b><span>AI의 답을 직접 확인해요</span></a>
+      <a href="#record"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg></span><b>연구 참여 기록</b><span>참여 선생님만 써요</span></a>
+    </div>
+  </div></div>
+  <footer class="foot"><div class="in"><span>AI 단계별 질문 가이드 · 이해하기 → 다시 묻기 → 확인하기</span><span>질문과 답의 내용은 저장하지 않아요</span></div></footer>
+</section>
+
+<!-- ===================== 준비 ===================== -->
+<section class="view" id="ready" data-view="ready" aria-label="준비" hidden>
+  <div class="in page">
+    <div class="phead"><span class="say-m" data-mascot="point"></span><span class="chap">준비</span><h2>오늘은 무엇을 해 볼까요?</h2><p>하고 싶은 일을 고르고, 나에 대해 조금만 알려 주세요. AI가 선생님 눈높이에 맞춰 답하게 돼요.</p></div>
+    <div class="tracks">
+      <button type="button" class="track" data-track="fix" aria-pressed="true"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><b>막힌 문제 해결하기</b><span>도구 다루기, 수업 준비, 수업 중 문제, 안전·윤리</span></button>
+      <button type="button" class="track" data-track="app" aria-pressed="false"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M8 21h8M9 9l-2 2 2 2M15 9l2 2-2 2"/></svg></span><b>수업 웹앱 직접 만들기</b><span>퀴즈 게임, 마음 일기, 투표, 타이머 등 우리 반 웹앱</span></button>
+    </div>
+    <div class="card">
+      <div class="grid2">
+        <div class="field"><span class="lab">몇 학년을 가르치시나요?</span><div class="mini" id="grades"></div></div>
+        <div class="field"><span class="lab">어느 교과인가요? <span class="hint">· 고르지 않아도 돼요.</span></span><div class="mini" id="subjs"></div></div>
+      </div>
+      <div class="field"><span class="lab">디지털 도구와 AI를 얼마나 써 보셨나요?</span>
+        <div class="modes">
+          <button type="button" class="mode" data-level="new" aria-pressed="true"><b>거의 처음이에요</b><span>버튼 위치까지 아주 자세히, 가장 쉬운 말로</span></button>
+          <button type="button" class="mode" data-level="some" aria-pressed="false"><b>몇 번 써 봤어요</b><span>기본 조작은 알아요. 핵심 순서 위주로</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="pager"><a class="btn ghost" href="#home">홈으로</a><a class="btn popb" href="#step1">1장 이해하기 펼치기</a></div>
+  </div>
+</section>
+
+<!-- ===================== 1장 ===================== -->
+<section class="view" id="step1" data-view="step1" aria-label="1장 이해하기" hidden>
+  <div class="in page">
+    <div class="phead"><span class="say-m" data-mascot="point"></span><span class="chap">1장</span><h2>이해하기 · 막힌 곳을 정리해 묻기</h2><p class="theory"><b>왜 이렇게 하나요?</b> 도움 요청은 ‘막힘 인식’과 ‘도움 유형 선택’에서 시작해요. 무엇이 막혔고 왜 막혔는지, 어떤 도움이 필요한지 먼저 정하면 AI가 짐작으로 답하지 않고, 문제를 푸는 힘도 내 것으로 남아요.</p></div>
+    <div class="work">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="lens" id="lens1">
+          <div class="lens-head"><span class="lens-no">1</span><h3 id="lens1Title">지금 막힌 곳 알아차리기</h3><p class="gq">지금 정확히 어디에서 막혔나요?</p></div>
+          <div id="fixPane">
+            <div class="tabs" role="tablist" id="sTabs"></div>
+            <div class="chips" id="sChips"></div>
+            <div class="detail" id="sDetail"></div>
+            <div class="field"><label for="toolInput">어떤 도구인가요? <span class="hint">· 고르거나 이름을 직접 써 주세요.</span></label><div class="mini" id="tools"></div><input type="text" id="toolInput" placeholder="예: 미리캔버스" maxlength="40"></div>
+          </div>
+          <div id="appPane" hidden>
+            <div class="field"><span class="lab">어떤 웹앱을 만들고 싶나요?</span><div class="tabs" role="tablist" id="aTabs"></div><div class="chips" id="aChips"></div></div>
+            <div class="detail" id="aDetail"></div>
+            <div class="grid2">
+              <div class="field"><label for="appTopic">교과·단원이나 주제</label><input type="text" id="appTopic" maxlength="80" placeholder="예: 5학년 사회 ‘국토와 우리 생활’"></div>
+              <div class="field"><label for="appGoal">이 웹앱으로 무엇을 하나요?</label><input type="text" id="appGoal" maxlength="100" placeholder="예: 우리나라 지형 특징을 퀴즈로 복습해요"></div>
+            </div>
+            <div class="field"><span class="lab">꼭 넣고 싶은 기능 <span class="hint">· 처음이라면 3개 정도가 알맞아요.</span></span><div class="chips small" id="fChipsApp"></div></div>
+            <div class="grid2">
+              <div class="field"><span class="lab">누가 쓰나요?</span><div class="mini" id="who"></div></div>
+              <div class="field"><span class="lab">어떤 기기에서 쓰나요?</span><div class="mini" id="device"></div></div>
+              <div class="field"><span class="lab">화면 분위기</span><div class="mini" id="mood"></div></div>
+              <div class="field"><span class="lab">기록 저장</span><div class="mini" id="save"></div></div>
+            </div>
+            <div class="field"><span class="lab">어디에서 만들 건가요?</span><div class="mini" id="maker"></div></div>
+            <div class="field"><span class="lab">지금 어디까지 왔나요? <span class="hint">· 막힌 지점을 알려 주면 AI가 거기서부터 도와줘요.</span></span><div class="chips small" id="stageChips"></div></div>
+          </div>
+        </div>
+        <div class="lens" id="lens2">
+          <div class="lens-head"><span class="lens-no">2</span><h3>막힌 이유 찾기</h3><p class="gq">왜 막혔나요? 모르는 것이 말·원리인가요, 방법인가요, 계획인가요?</p></div>
+          <div class="chips small" id="diagChips"></div>
+        </div>
+        <div class="lens" id="lens3">
+          <div class="lens-head"><span class="lens-no">3</span><h3>부탁할 도움 정하기</h3><p class="gq">AI에게 무엇을, 어디까지 부탁할까요?</p></div>
+          <div class="chips small" id="scopeChips"></div>
+          <div class="field"><label for="detail">더 알려 줄 상황 <span class="hint" id="detailHint">· 한두 문장이면 충분해요.</span></label>
+            <textarea id="detail" class="mid" maxlength="800" placeholder="위에서 고르면 여기에 예시가 보여요."></textarea>
+            <span class="hint">학생 이름, 사진, 연락처 같은 개인정보는 쓰지 않아요. "우리 반 학생 한 명"처럼 바꿔 써 주세요.</span></div>
+        </div>
+      </div>
+      <aside class="aside">
+        <p class="bubble" id="say1">하나씩 골라 보세요. 고를 때마다 오른쪽 질문 상자가 <b>저절로</b> 자라요!</p>
+        <div class="card">
+          <div class="field"><span class="lab">완성된 질문 <span class="hint">· 상자 안에서 바로 고칠 수 있어요.</span></span>
+            <div class="anatomy" id="anatomy" aria-label="질문에 들어간 재료"></div>
+            <textarea id="q1" class="big" aria-label="AI에게 보낼 질문" spellcheck="false"></textarea>
+            <p class="note" id="q1Note">지금은 예시 질문이에요.</p></div>
+          <button class="go" id="go1" type="button" aria-disabled="true">질문 복사하기</button>
+          <p class="go-note" id="go1Note">①에서 막힌 곳을 하나 골라 주세요.</p>
+          <div class="row"><button class="btn ghost" id="regen" type="button">질문 처음 상태로 되돌리기</button></div>
+          <details class="paste" id="paste"><summary>복사한 질문을 AI에 붙여넣는 방법</summary>
+            <ol class="how">
+              <li>「질문 복사하기」를 눌러요. 질문 끝의 [답하는 규칙]까지 통째로 복사돼요.</li>
+              <li>평소 쓰는 AI(ChatGPT, Gemini, 뤼튼 등)를 새 창으로 열고 <b>새 대화</b>를 시작해요.</li>
+              <li>글 쓰는 칸을 누르고 <kbd>Ctrl</kbd>+<kbd>V</kbd>로 붙여넣은 뒤 <kbd>Enter</kbd>를 눌러요.</li>
+              <li>답을 읽고 이 화면으로 돌아와 2장을 펼쳐요. 그 대화창은 닫지 말고 두세요.</li>
+            </ol></details>
+          <div class="next" id="next1" hidden><p>AI의 답을 받으셨나요? 한 번에 딱 맞지 않아도 괜찮아요.</p><a class="btn popb" href="#step2">2장 펼치기</a></div>
+        </div>
+      </aside>
+    </div>
+    <div class="pager"><a class="btn ghost" href="#ready">준비로</a><a class="btn popb" href="#step2">2장 다시 묻기로</a></div>
+  </div>
+</section>
+
+<!-- ===================== 2장 ===================== -->
+<section class="view" id="step2" data-view="step2" aria-label="2장 다시 묻기" hidden>
+  <div class="in page">
+    <div class="phead"><span class="say-m" data-mascot="point"></span><span class="chap">2장</span><h2>다시 묻기 · 답에 맞춰 질문 조정하기</h2><p class="theory"><b>왜 이렇게 하나요?</b> 한 번의 질문으로 알맞은 크기의 도움을 받기는 어려워요. 받은 답에 맞춰 범위를 좁히고 다시 요청하는 ‘요청과 조정’ 단계예요. 처음 질문한 대화창에 이어서 붙여넣으면 AI가 앞의 내용을 기억해요.</p></div>
+    <div class="work">
+      <div class="card">
+        <p class="bubble">AI의 답이 어려웠나요, 내 화면과 달랐나요? <b>아쉬운 점</b>에 맞는 전략을 골라 보세요.</p>
+        <div class="tabs" role="tablist" id="stTabs"></div>
+        <p class="note" id="stDesc"></p>
+        <div class="chips" id="fuChips"></div>
+      </div>
+      <aside class="aside"><div class="card">
+        <div class="field"><label for="followBox">AI에게 다시 물어볼 말 <span class="hint">· [ ] 표시는 내 상황으로 바꿔 써요.</span></label>
+          <textarea id="followBox" class="mid" style="min-height:200px" maxlength="800" placeholder="예: 3번 단계에서 막혔어요. 지금 제 화면에는 '새로 만들기' 버튼만 보여요."></textarea></div>
+        <button class="go" id="go2" type="button">이 문장 복사하기</button>
+        <div class="next"><p>방법을 알 것 같다면, 받은 도움을 평가하고 확인해요.</p><a class="btn popb" href="#step3" id="toStep3">3장 펼치기</a></div>
+      </div></aside>
+    </div>
+    <div class="pager"><a class="btn ghost" href="#step1">1장으로</a><a class="btn popb" href="#step3">3장 확인하기로</a></div>
+  </div>
+</section>
+
+<!-- ===================== 3장 ===================== -->
+<style>
+.evals{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.ev{border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;background:var(--surface-2)}
+.ev b{font-family:var(--f-display);font-weight:400;font-size:19px}.ev p{font-size:15px;color:var(--muted)}
+.dots{display:flex;gap:6px}
+.dots button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);font-family:var(--f-mono);color:var(--muted)}
+.dots button[aria-pressed=true]{background:var(--pop);border-color:var(--pop);color:var(--on-pop);font-weight:700}
+.check-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.check-top span{font-family:var(--f-mono);font-size:14px;color:var(--muted)}
+.bar{height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--pop));transition:width .25s}
+.items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.items label{display:flex;gap:12px;align-items:flex-start;padding:7px 4px;border-radius:8px;cursor:pointer;font-size:16px}
+.items label:hover{background:var(--surface-2)}
+.items input{appearance:none;flex:0 0 22px;width:22px;height:22px;border:2px solid var(--muted);border-radius:50%;margin:3px 0 0;display:grid;place-items:center;cursor:pointer}
+.items input:checked{background:var(--accent);border-color:var(--accent)}
+.items input:checked::after{content:"";width:6px;height:11px;border:solid var(--on-accent);border-width:0 3px 3px 0;transform:translate(0,-1px) rotate(45deg)}
+.items input:checked+span{color:var(--muted);text-decoration:line-through}
+.reset{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:9px;font-size:14.5px;color:var(--muted)}
+.done-msg{display:flex;align-items:center;gap:10px;color:var(--pop-ink);font-family:var(--f-display);font-size:20px}
+.done-msg span{width:56px;height:56px;flex:none}.done-msg span svg,.done-msg span img{width:56px;height:56px;object-fit:contain}
+</style>
+<section class="view" id="step3" data-view="step3" aria-label="3장 확인하기" hidden>
+  <div class="in page">
+    <div class="phead"><span class="say-m" data-mascot="point"></span><span class="chap">3장</span><h2>확인하기 · 도움을 평가하고 확인하기</h2><p class="theory"><b>왜 이렇게 하나요?</b> AI의 답이 틀려도 그대로 따르거나, 없는 메뉴를 안내받고 나를 탓하기 쉬워요. 받은 도움을 관련성·이해 가능성·유용성으로 평가하고 직접 확인하는 ‘도움의 평가’ 단계예요.</p></div>
+    <div class="work">
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <div class="card">
+          <h3 class="sub">AI에게 확인 질문하기</h3>
+          <div class="chips" id="vChips"></div>
+          <div class="field"><label for="verifyBox">AI에게 보낼 확인 질문</label><textarea id="verifyBox" class="mid" maxlength="800" placeholder="위에서 하나를 누르면 문장이 들어가요."></textarea></div>
+          <div class="row"><button class="btn" id="go3" type="button">이 문장 복사하기</button></div>
+        </div>
+        <div class="card">
+          <h3 class="sub">받은 도움 평가하기</h3>
+          <div class="evals" id="evals"></div>
+          <div class="field"><label for="selfDid">AI의 도움을 받아 <b>내가 직접</b> 해낸 것은? <span class="hint">· 저장하지 않아요. 생각 정리용이에요.</span></label>
+            <textarea id="selfDid" class="mid" maxlength="500" placeholder="예: 패들렛 댓글 설정을 혼자 찾아 켰고, 학생용 안내 문장은 내가 고쳐 썼다."></textarea></div>
+          <div class="row"><button class="btn popb" id="saveEval" type="button">평가 남기기</button><span class="note" id="evalNote"></span></div>
+        </div>
+      </div>
+      <aside class="aside"><div class="card" id="checkCard">
+        <h3 class="sub">직접 확인하기</h3>
+        <div class="check-top"><b>수업 전 확인표</b><span id="cnt">0 / 8개</span></div>
+        <div class="bar" role="progressbar" aria-label="확인 진행" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="bar"><i id="barFill"></i></div>
+        <ul class="items" id="items"></ul>
+        <p class="done-msg" id="doneMsg" hidden><span data-mascot="happy"></span>모두 확인했어요. 이제 안심하고 수업해 보세요!</p>
+        <button class="reset" id="resetCheck" type="button">확인표 초기화</button>
+      </div></aside>
+    </div>
+    <div class="pager"><a class="btn ghost" href="#step2">2장으로</a><a class="btn ghost" href="#home">홈으로</a></div>
+  </div>
+</section>
+
+<!-- ===================== 도움말 ===================== -->
+<style>
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.tips li{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px;font-size:15.5px}
+.tips b{display:block;font-family:var(--f-display);font-weight:400;font-size:19px;color:var(--accent-ink)}
+.tips code{font-family:var(--f-mono);font-size:14px;background:var(--accent-soft);color:var(--accent-ink);padding:1px 6px;border-radius:6px}
+</style>
+<section class="view" id="help" data-view="help" aria-label="처음이라면" hidden>
+  <div class="in page">
+    <div class="phead"><span class="say-m" data-mascot="happy"></span><span class="chap">도움말</span><h2>AI가 처음이라면</h2><p>도움을 청하기 전에 알아 두면 마음이 편해지는 여덟 가지와, 자주 나오는 낱말 풀이예요.</p></div>
+    <ul class="tips">
+      <li><b>막힌 곳부터 말해요</b>"다 해 줘"보다 "여기까지 했는데 이 부분에서 막혔어요"가 훨씬 정확한 답을 불러와요.</li>
+      <li><b>필요한 만큼만 부탁해요</b>다음 한 단계, 설계안 먼저처럼 나눠 부탁하면 한 번에 감당할 만큼만 와요.</li>
+      <li><b>사람에게 부탁하듯 써요</b>검색어처럼 낱말만 쓰지 않아도 돼요. 옆 반 선생님께 묻듯 문장으로 쓰면 됩니다.</li>
+      <li><b>잘못 물어도 괜찮아요</b>질문이 서툴러도 고장 나지 않아요. 답에 맞춰 몇 번이든 다시 물어보세요.</li>
+      <li><b>웹앱은 설계부터</b><code>코드는 아직 말고 화면과 기능부터 제안해 줘</code>로 시작하면 실패가 줄어요.</li>
+      <li><b>고칠 땐 한 가지씩</b>끝에 <code>다른 기능은 그대로 유지해 줘</code>를 붙이면 잘 되던 부분이 망가지지 않아요.</li>
+      <li><b>개인정보는 넣지 않아요</b>학생 이름, 사진, 성적, 연락처는 쓰지 않아요. 이름 대신 번호나 별명을 써요.</li>
+      <li><b>AI가 틀려도 내 탓이 아니에요</b>없는 메뉴를 알려 줄 때도 있어요. 3장에서 확인하고, 다르면 화면을 알려 주며 다시 물어요.</li>
+    </ul>
+    <div class="card" id="words">
+      <h3 class="sub">모르는 낱말 풀이</h3>
+      <p class="note">AI의 답이나 도구 화면에 자주 나오는 말이에요. 누르면 아래에 쉬운 설명이 나와요.</p>
+      <div class="chips small" id="wChips"></div>
+      <div class="detail" id="wDetail"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 참여 기록 ===================== -->
+<section class="view" id="record" data-view="record" aria-label="연구 참여 기록" hidden>
+  <div class="in page">
+    <div class="phead"><span class="say-m" data-mascot="happy"></span><span class="chap">기록</span><h2>연구 참여 기록</h2><p>연구에 참여하는 선생님만 쓰는 곳이에요. 고른 항목과 횟수, 도움 평가 점수만 이 기기에 남고, 질문과 답의 내용은 저장하지 않아요.</p></div>
+    <div class="work">
+      <div class="card">
+        <ol class="how">
+          <li>처음 한 번만 연구자에게 받은 참여 코드를 적어 주세요. 예: T07</li>
+          <li>평소처럼 웹앱을 쓰면 오른쪽 기록이 저절로 쌓여요. 늘 같은 기기, 같은 브라우저로 들어와 주세요.</li>
+          <li>사후 조사 때 「기록 복사하기」를 눌러 설문의 기록 칸에 붙여넣어 주세요.</li>
+          <li>동의하신 선생님은 사후 조사에서 AI와 나눈 대화 1~3개를 함께 낼 수 있어요. 대화창을 지우지 말고 남겨 두세요.</li>
+        </ol>
+        <div class="field"><label for="pcode">참여 코드 <span class="hint">· 이름 대신 받은 코드만 적어요.</span></label><input type="text" id="pcode" maxlength="12" placeholder="예: T07" autocomplete="off"></div>
+        <div class="field"><span class="lab">주로 쓴 AI <span class="hint">· 질문을 붙여넣은 AI를 모두 눌러요.</span></span><div class="mini" id="aiUsed"></div></div>
+      </div>
+      <aside class="aside"><div class="card">
+        <div class="field"><label for="recBox">지금까지의 사용 기록</label><textarea id="recBox" class="mid" readonly style="min-height:320px;font-family:var(--f-mono);font-size:14px;background:var(--surface-2)"></textarea></div>
+        <div class="row"><button class="btn" id="copyRec" type="button">기록 복사하기</button><button class="btn ghost" id="clearRec" type="button">기록 지우기</button></div>
+        <p class="note">기록은 이 기기의 브라우저에만 남아요. 인터넷 사용 기록을 지우거나 다른 기기로 들어오면 처음부터 다시 쌓여요.</p>
+      </div></aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:15.5px;transition:.25s;pointer-events:none;z-index:30;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ---------- 그림·영상 파일 자리: 파일을 받으면 경로만 채우면 됩니다. 비어 있으면 기본 그림을 씁니다. ---------- */
+const MEDIA={heroBg:"",wave:"",point:"",happy:"",introVideo:"",introPoster:""};
+const S_GROUPS=["도구 다루기","수업 준비","수업 중","안전·윤리"];
+const SITS=[
+ {g:0,n:"처음 써 보는 도구",s:"가입·로그인부터 막막해요",ask:"이 도구를 처음 써 봅니다. 가입과 로그인부터 어떻게 시작해야 할지 모르겠습니다.",want:"가입부터 첫 작업 화면이 나올 때까지의 순서를 알려 주세요.",ph:"예: 학교에서 받은 계정이 있는데 그걸로 가입해도 되는지 모르겠어요."},
+ {g:0,n:"기능을 못 찾겠어요",s:"어디를 눌러야 할지 모르겠어요",ask:"하고 싶은 일이 있는데 어느 메뉴에서 무엇을 눌러야 하는지 찾지 못했습니다.",want:"그 기능이 있는 위치와 누르는 순서를 알려 주세요.",ph:"예: 학생들이 서로의 작품에 댓글을 달 수 있게 하고 싶은데 설정을 못 찾겠어요."},
+ {g:0,n:"오류가 나요",s:"화면이 안 넘어가거나 오류 문구가 떠요",ask:"사용하는 중에 오류가 나서 다음으로 넘어가지 못하고 있습니다.",want:"가능한 원인을 쉬운 것부터 차례로 알려 주시고, 제가 하나씩 확인할 방법을 알려 주세요.",ph:"예: 「저장」을 누르면 '권한이 없습니다'라는 글이 떠요. 크롬에서 쓰고 있어요."},
+ {g:0,n:"학생에게 나눠 주기",s:"링크·QR 코드로 공유하기",ask:"제가 만든 자료나 활동을 학생들이 자기 기기에서 열 수 있게 나눠 주는 방법을 모르겠습니다.",want:"학생에게 공유하는 가장 쉬운 방법 한 가지를 순서대로 알려 주세요.",ph:"예: 학생들은 태블릿을 쓰고, 이메일 계정이 없어요."},
+ {g:0,n:"학급 공간 만들기",s:"우리 반 학생들 참여시키기",ask:"학생들이 들어올 학급 공간을 만들고 학생들을 참여시키는 방법을 모르겠습니다.",want:"학급을 만들고 학생이 들어오기까지의 순서를 알려 주세요. 학생 개인정보를 가장 적게 쓰는 방법으로 안내해 주세요.",ph:"예: 학생 이메일은 없고, 닉네임으로 들어오게 하고 싶어요."},
+ {g:0,n:"결과물 모으기",s:"학생 작품 제출·저장",ask:"학생들이 만든 결과물을 한곳에 모으고 저장하는 방법을 모르겠습니다.",want:"학생 작품을 모으는 쉬운 방법과 저장하는 순서를 알려 주세요.",ph:"예: 학생들이 만든 포스터를 한 화면에서 같이 보고 싶어요."},
+ {g:1,n:"어떤 도구가 좋을까요",s:"수업 목표에 맞는 도구 고르기",ask:"수업에서 하고 싶은 활동은 있는데 어떤 디지털 도구가 맞는지 모르겠습니다.",want:"초등학생이 쓰기 쉬운 도구를 두세 가지만 추천하고, 각각 좋은 점과 어려운 점을 한 줄씩 알려 주세요.",ph:"예: 모둠별로 조사한 내용을 한 화면에 모아 발표하게 하고 싶어요."},
+ {g:1,n:"수업 활동 아이디어",s:"이 도구로 무엇을 할 수 있나요",ask:"이 도구로 수업에서 어떤 활동을 할 수 있을지 떠오르지 않습니다.",want:"처음 해 보는 교사도 할 수 있는 쉬운 활동 세 가지를 추천하고, 그중 가장 쉬운 하나는 40분 수업 흐름으로 알려 주세요.",ph:"예: '우리 지역 소개하기' 단원이에요."},
+ {g:1,n:"수업 순서 짜기",s:"40분을 어떻게 나눌까요",ask:"이 도구를 쓰는 수업의 40분을 어떻게 나누어야 할지 모르겠습니다.",want:"도입, 활동, 정리로 나누어 시간과 교사가 할 말을 간단히 알려 주세요. 도구를 다루는 시간이 너무 길어지지 않게 해 주세요.",ph:"예: 학생들도 이 도구를 처음 써요."},
+ {g:1,n:"학생용 안내 자료",s:"따라 하기 쉬운 순서표",ask:"학생들이 도구 사용 순서를 보고 따라 할 수 있는 안내 자료가 필요합니다.",want:"학생이 읽을 사용 순서를 다섯 단계 이내의 짧은 문장으로 써 주세요. 학년 수준에 맞는 쉬운 말을 써 주세요.",ph:"예: 접속해서 새 작품을 만들고 제출하는 것까지 안내하고 싶어요."},
+ {g:1,n:"학생 수준에 맞추기",s:"빠른 학생, 느린 학생",ask:"학생마다 기기를 다루는 속도와 수준이 달라서 활동을 어떻게 준비해야 할지 모르겠습니다.",want:"같은 활동을 기본, 도움, 도전 세 단계로 나누는 방법을 알려 주세요.",ph:"예: 글자 입력이 느린 학생이 있어요."},
+ {g:1,n:"평가 방법",s:"결과물을 어떻게 볼까요",ask:"디지털 도구로 만든 학생 결과물을 어떻게 평가해야 할지 모르겠습니다.",want:"초등학생에게 맞는 간단한 평가 기준 세 가지와, 학생이 스스로 점검할 질문 세 가지를 알려 주세요.",ph:"예: 도구를 잘 다루는지보다 내용을 보고 싶어요."},
+ {g:2,n:"학생 기기가 말썽",s:"접속이 안 되거나 화면이 달라요",ask:"수업 중에 일부 학생의 기기에서 접속이 안 되거나 제 화면과 다르게 보입니다.",want:"교실에서 바로 해 볼 수 있는 확인 순서를 쉬운 것부터 알려 주세요.",ph:"예: 태블릿 두 대만 로그인 화면에서 넘어가지 않아요."},
+ {g:2,n:"도구가 갑자기 안 될 때",s:"대신 할 활동 준비하기",ask:"준비한 도구가 수업 시간에 갑자기 안 될까 봐 걱정됩니다.",want:"같은 학습 목표를 이룰 수 있는 대안 활동을 디지털로 한 가지, 기기 없이 하는 것으로 한 가지 알려 주세요.",ph:"예: 교실 인터넷이 가끔 끊겨요."},
+ {g:2,n:"기기 사용 약속",s:"다른 화면을 보는 학생",ask:"기기를 쓰는 수업에서 학생들이 다른 화면을 보거나 집중하지 못합니다.",want:"초등학생과 정할 수 있는 기기 사용 약속 다섯 가지와, 수업 중에 쓸 수 있는 짧은 신호나 말을 알려 주세요.",ph:"예: 제가 설명할 때도 화면을 계속 만져요."},
+ {g:2,n:"설명하는 말",s:"학생에게 어떻게 말할까요",ask:"도구 사용법을 학생들에게 어떻게 설명해야 할지 모르겠습니다.",want:"학생에게 그대로 말할 수 있는 설명을 순서대로 써 주세요. 한 문장은 짧게 해 주세요.",ph:"예: 링크로 들어와서 닉네임을 쓰는 것까지 설명해야 해요."},
+ {g:3,n:"개인정보가 걱정돼요",s:"가입, 사진, 이름",ask:"학생들이 도구를 쓸 때 개인정보가 새어 나가지 않을지 걱정됩니다.",want:"교사가 수업 전에 확인할 것과 학생에게 알려 줄 약속을 나누어 알려 주세요. 정확한 규정은 제가 어디에서 확인해야 하는지도 알려 주세요.",ph:"예: 학생이 직접 가입해야 하는 도구예요."},
+ {g:3,n:"저작권이 걱정돼요",s:"그림, 글, 음악 쓰기",ask:"학생들이 인터넷이나 도구 속의 그림, 글, 음악을 써도 되는지 모르겠습니다.",want:"수업에서 써도 되는 것과 조심할 것을 쉬운 예로 알려 주시고, 학생에게 알려 줄 약속 세 가지를 써 주세요.",ph:"예: 작품을 학교 누리집에 올릴 수도 있어요."},
+ {g:3,n:"AI 답이 틀릴까 봐",s:"학생에게 확인 습관 지도하기",ask:"학생들이 AI의 답을 그대로 믿을까 봐 걱정됩니다.",want:"학생이 AI의 답을 확인하는 쉬운 방법 세 가지와, 수업에서 해 볼 짧은 활동 하나를 알려 주세요.",ph:"예: 조사 학습에 AI를 써 보려고 해요."},
+ {g:3,n:"AI 답을 베껴요",s:"스스로 생각하게 하기",ask:"학생들이 AI가 써 준 답을 그대로 베껴서 낼까 봐 걱정됩니다.",want:"AI를 쓰더라도 학생이 스스로 생각하게 만드는 과제 방법 세 가지와 학생과 정할 약속을 알려 주세요.",ph:"예: 글쓰기 과제예요."},
+ {g:3,n:"학부모 안내",s:"가정통신문에 쓸 말",ask:"수업에서 디지털 도구를 쓰는 것을 학부모에게 어떻게 안내해야 할지 모르겠습니다.",want:"가정통신문에 넣을 안내 글을 다섯 문장 안팎으로 써 주세요. 학교에서 확인해야 할 동의 절차가 있다면 제가 무엇을 확인해야 하는지도 알려 주세요.",ph:"예: 학생 계정을 만들어야 하는 도구예요."}
+];
+
+const TOOLS=["미리캔버스","캔바","패들렛","구글 클래스룸","띵커벨","엔트리","생성형 AI 챗봇","AI 디지털교과서"];
+const GRADES=["1학년","2학년","3학년","4학년","5학년","6학년","교과전담"];
+const SUBJS=["국어","수학","사회","과학","영어","음악","미술","체육","실과","창의적 체험활동"];
+const DIAG=[
+ {n:"말·원리를 몰라서",s:"용어나 개념이 낯설어요",t:"개념",q:"이 일에 나오는 용어나 원리를 잘 몰라서 막혔습니다."},
+ {n:"순서·방법을 몰라서",s:"무엇을 할지는 알아요",t:"절차",q:"무엇을 해야 하는지는 알지만, 어떤 순서로 어떻게 해야 하는지 몰라서 막혔습니다."},
+ {n:"계획이 서지 않아서",s:"무엇부터 할지 막막해요",t:"계획",q:"무엇을 어떻게 할지 전체 계획이 서지 않아서 막혔습니다."},
+ {n:"결과가 예상과 달라서",s:"해 봤는데 이상해요",t:"점검",q:"직접 해 보았는데 결과가 예상과 달라서 막혔습니다."}
+];
+const SCOPE_FIX=[
+ {n:"뜻만 쉽게",s:"용어·개념 설명만",q:"관련된 용어나 개념만 쉬운 말로 설명해 주세요. 방법은 제가 직접 해 보겠습니다."},
+ {n:"다음 한 단계만",s:"하나씩 따라 하기",q:"지금 해야 할 다음 한 단계만 알려 주세요. 제가 해 보고 다시 물어보겠습니다."},
+ {n:"전체 순서",s:"처음부터 끝까지",q:"처음부터 끝까지의 순서를 번호로 알려 주세요."},
+ {n:"내 방법 점검",s:"내가 생각한 순서 확인",q:"제가 생각한 방법을 아래 [더 알려 드릴 상황]에 적었습니다. 맞는지 점검하고 고칠 곳만 알려 주세요."},
+ {n:"방법 몇 가지 비교",s:"두세 가지 중 고르기",q:"할 수 있는 방법을 두세 가지 알려 주시고, 각각 좋은 점과 어려운 점을 한 줄씩 비교해 주세요."}
+];
+const A_GROUPS=["배움 놀이","마음·생활","학급 운영","탐구·기록"];
+const APPS=[
+ {g:0,n:"수업 퀴즈 게임",s:"OX·사지선다·스피드",goal:"배운 내용을 퀴즈 게임으로 복습하는",ph:"예: 문제는 10개, 틀리면 정답 이유가 나오면 좋겠어요.",feats:["교사가 문제를 넣고 고치는 화면","점수와 하트(목숨)","문제마다 제한 시간","정답·오답 이유 설명","별명으로 올리는 순위표","정답·오답 효과음"]},
+ {g:0,n:"낱말·개념 카드",s:"뒤집어 익히는 카드",goal:"핵심 낱말과 개념을 카드로 익히는",ph:"예: 앞면에 낱말, 뒷면에 뜻과 예문이 나오게 하고 싶어요.",feats:["앞면 낱말, 뒷면 뜻","카드 섞기","외운 카드 표시","짝 맞추기 놀이","교사가 카드 내용 입력","소리 내어 읽어 주기 버튼"]},
+ {g:0,n:"형성평가 학습지",s:"풀면 바로 채점",goal:"차시 끝에 이해도를 확인하는",ph:"예: 5문항, 객관식 3개와 단답형 2개예요.",feats:["객관식·단답형 문항","제출하면 바로 채점","틀린 문제 다시 풀기","문항별 해설","교사가 볼 결과 요약 화면","문항 순서 섞기"]},
+ {g:1,n:"마음 일기",s:"오늘의 감정 기록",goal:"오늘의 감정을 고르고 짧게 기록하는",ph:"예: 아침 활동 시간에 학생들이 각자 태블릿으로 써요.",feats:["감정 표정 고르기","한 줄 일기 쓰기","감정 달력","감정에 맞는 응원 문구","선생님께 이야기하고 싶어요 버튼(이름 없이)","기록은 이 기기에만 저장"]},
+ {g:1,n:"칭찬 스티커판",s:"개인·학급 칭찬 모으기",goal:"좋은 행동을 칭찬 스티커로 모으는",ph:"예: 학급 전체 목표 50개를 모으면 축하 화면이 나오게요.",feats:["번호별 스티커 붙이기","학급 전체 목표 막대","목표 달성 축하 화면","칭찬 문구 고르기","교사만 쓰는 초기화 버튼","기록은 이 기기에 저장"]},
+ {g:1,n:"독서 기록장",s:"읽은 책과 한 줄 느낌",goal:"읽은 책과 느낌을 기록하는",ph:"예: 아침 독서 시간 뒤에 한 줄씩 남겨요.",feats:["책 제목·지은이 기록","별점과 한 줄 느낌","읽은 권수 모으기","친구에게 추천 카드","기록은 이 기기에만 저장","읽은 권수 배지"]},
+ {g:2,n:"학급 투표",s:"의견 모으기·결과 그래프",goal:"학급 안건에 투표하고 결과를 보는",ph:"예: 현장체험학습 장소를 세 곳 중에서 정해요.",feats:["선택지 직접 입력","한 기기에서 차례로 투표","결과 막대그래프","이름 없는 투표","동점이면 다시 투표","결과 공개 버튼"]},
+ {g:2,n:"모둠·발표 순서 뽑기",s:"공정하게 뽑기",goal:"모둠이나 발표 순서를 공정하게 뽑는",ph:"예: 번호 1~24번을 4명씩 6모둠으로 나눠요.",feats:["번호 범위 입력","겹치지 않게 뽑기","룰렛·제비뽑기 효과","모둠 수 정하기","결과 크게 보기","다시 뽑기"]},
+ {g:2,n:"활동 타이머·안내판",s:"전자칠판에 띄우는 시계",goal:"활동 시간과 순서를 화면에 보여 주는",ph:"예: 모둠 활동 10분, 발표 5분, 정리 3분 순서예요.",feats:["분·초 타이머","활동 순서 안내","남은 시간 막대","끝나면 알림 소리","전체 화면 크게 보기","다음 활동으로 넘기기"]},
+ {g:3,n:"실험·관찰 기록장",s:"관찰 내용과 측정값",goal:"실험·관찰 내용을 날짜별로 기록하는",ph:"예: 강낭콩 키를 일주일 동안 매일 재요.",feats:["날짜별 기록 칸","측정값 입력과 표","간단한 꺾은선그래프","관찰 내용 그림 설명 칸","모둠 이름으로 구분","기록은 이 기기에만 저장"]},
+ {g:3,n:"조사 발표 카드",s:"조사 내용을 카드로",goal:"조사한 내용을 카드로 정리해 발표하는",ph:"예: 모둠마다 우리 지역 문화유산 하나를 조사해요.",feats:["주제·내용·출처 칸","카드 넘기며 발표 화면","출처 꼭 쓰기 안내","모둠 카드 모아 보기","글자 크게 보기","발표 순서 정하기"]},
+ {g:3,n:"직접 정할래요",s:"원하는 웹앱 설명하기",goal:"",ph:"예: 우리 반 아침 활동을 고르는 돌림판 웹앱을 만들고 싶어요.",feats:["시작 화면과 사용 방법 안내","결과를 크게 보여 주는 화면","다시 하기 버튼","기록은 이 기기에만 저장"]}
+];
+const WHO=["학생이 혼자","모둠이 함께","교사가 화면에 띄워서"];
+const DEVICE=["태블릿","노트북·크롬북","전자칠판"];
+const MOODS=["밝고 귀여운","차분하고 깔끔한","반짝이는 우주","초록 숲속","시원한 바다"];
+const SAVES=["저장하지 않아요","이 기기에만 저장해요"];
+const MAKERS=["ChatGPT 캔버스","Gemini 캔버스","Claude 아티팩트","Canva Code","아직 모르겠어요"];
+const STAGES=[
+ {n:"아이디어만 있어요",s:"무엇을 넣을지부터",q:"만들고 싶은 웹앱의 아이디어만 있고, 무엇을 넣을지 아직 정하지 못했습니다.",d:2,p:0},
+ {n:"기능은 정했어요",s:"이제 만들어 보고 싶어요",q:"넣을 기능은 정했고, 이제 실제로 만들어 보고 싶습니다.",d:1,p:1},
+ {n:"만들었는데 오류가 나요",s:"버튼이 안 눌리거나 화면이 깨져요",q:"AI와 함께 웹앱을 만들었는데 오류가 나서 제대로 작동하지 않습니다.",d:3,p:2},
+ {n:"고치거나 더하고 싶어요",s:"기능 추가·디자인 수정",q:"웹앱이 작동은 하지만 고치거나 더하고 싶은 부분이 있습니다.",d:1,p:3}
+];
+const SCOPE_APP=[
+ {n:"설계안 먼저",s:"코드 전에 화면·기능 제안",q:"아직 코드는 만들지 말고, 먼저 화면 구성과 기능 목록을 번호로 제안해 주세요. 제가 확인하고 고친 다음에 만들어 달라고 하겠습니다."},
+ {n:"설계대로 만들기",s:"하나의 HTML 파일로",q:"아래 내용대로 하나의 HTML 파일로 만들어 주세요. 다 만든 뒤에는 제가 직접 눌러 보며 꼭 확인해야 할 점 세 가지를 알려 주세요."},
+ {n:"오류 하나 고치기",s:"다른 기능은 그대로",q:"오류가 나는 부분 한 가지만 고쳐 주세요. 무엇이 문제였는지 쉬운 말로 먼저 설명하고, 다른 기능과 디자인은 그대로 유지해 주세요."},
+ {n:"기능 하나 더하기",s:"한 번에 하나씩",q:"아래 [더 알려 드릴 상황]에 적은 기능 한 가지만 더해 주세요. 다른 기능과 디자인은 그대로 유지해 주세요."},
+ {n:"움직이는 원리 배우기",s:"내가 고칠 수 있게",q:"만들어진 웹앱이 어떤 원리로 움직이는지, 제가 직접 고칠 수 있도록 중요한 부분을 쉬운 말로 설명해 주세요."}
+];
+const STRATS=[
+ {n:"쉽게 풀어 묻기",t:"명확화",d:"답이 어렵거나 애매할 때, 이해되지 않는 부분을 콕 집어 다시 설명을 부탁해요.",items:[
+  ["더 쉽게","어려운 말이 많아요","설명이 조금 어려워요. 전문 용어를 빼고, 컴퓨터를 처음 쓰는 사람도 알 수 있게 더 쉬운 말로 다시 설명해 주세요."],
+  ["낱말 뜻","모르는 말이 있어요","'[모르는 낱말]'이 무슨 뜻인가요? 초등학생에게 설명하듯 쉽게 알려 주세요."],
+  ["예를 들어서","상황이 그려지지 않아요","실제 교실에서 일어날 만한 예를 하나 들어서 다시 설명해 주세요."],
+  ["더 짧게","답이 너무 길어요","답이 길어서 읽기 어려워요. 꼭 필요한 것만 다섯 줄 이내로 줄여 주세요."]]},
+ {n:"내 생각 점검받기",t:"단계적 사고",d:"내가 이해한 순서를 먼저 말하고 점검받아요. 생각을 밖으로 꺼내는 것 자체가 배움이 돼요.",items:[
+  ["이해한 순서 점검","내가 맞게 이해했나요","제가 이해한 순서는 [1. … 2. … 3. …]입니다. 맞는지 확인하고, 틀린 곳만 알려 주세요."],
+  ["○번에서 막혔어요","따라 하다가 멈췄어요","[몇]번 단계에서 막혔어요. 지금 제 화면에는 [보이는 것]이 보여요. 여기서 무엇을 해야 하나요?"],
+  ["왜 그렇게 하나요","이유를 알고 싶어요","[몇]번 단계를 왜 해야 하는지 이유를 알려 주세요. 이유를 알면 다음에는 혼자 할 수 있을 것 같아요."]]},
+ {n:"고쳐서 다시 묻기",t:"반복·수정",d:"해 본 결과를 알려 주고 질문을 고쳐 다시 물어요. 한 번에 한 가지만 바꾸는 것이 요령이에요.",items:[
+  ["결과가 달라요","해 봤더니 이상해요","말씀대로 했더니 [나타난 결과]가 나왔어요. 제가 기대한 것은 [기대한 결과]입니다. 무엇을 바꿔야 할까요?"],
+  ["버튼이 안 보여요","말한 메뉴가 없어요","말씀하신 버튼이 제 화면에는 보이지 않아요. 제 화면에는 [보이는 메뉴 이름]이 있어요. 다른 방법이 있을까요?"],
+  ["이것만 바꿔 줘","다른 건 그대로","[바꾸고 싶은 것]만 바꿔 주세요. 다른 기능과 디자인은 그대로 유지해 주세요."],
+  ["다음 단계","여기까지 해 봤어요","여기까지는 해 봤어요. 다음 단계 하나만 알려 주세요."]]},
+ {n:"조건 붙여 묻기",t:"조건 제시",d:"내가 정한 목표에 맞는 조건(대상, 시간, 형식)을 붙여 답을 다듬어요.",items:[
+  ["우리 반에 맞게","학생 수와 기기","우리 반은 학생이 [몇] 명이고, 기기는 [태블릿 또는 노트북]이 [몇] 대 있어요. 이 상황에 맞게 다시 알려 주세요."],
+  ["40분 수업에 맞게","도입·활동·정리","이 내용을 40분 수업 안에서 할 수 있게 도입, 활동, 정리 시간으로 나눠 다시 알려 주세요."],
+  ["학생에게 할 말로","그대로 읽을 수 있게","방금 내용을 [몇]학년 학생들에게 제가 그대로 말할 수 있는 쉬운 설명으로 바꿔 주세요."],
+  ["표로 정리","한눈에 보기","방금 내용을 [단계 / 할 일 / 주의할 점] 세 칸 표로 정리해 주세요."]]},
+ {n:"역할 정해 묻기",t:"역할 부여",d:"AI에게 역할을 주되, 답을 다 주지 말고 힌트부터 달라고 해요. 그래야 스스로 해결하는 힘이 길러져요.",items:[
+  ["코치처럼 질문으로","스스로 찾게 도와줘","답을 바로 알려 주지 말고, 제가 스스로 방법을 찾을 수 있도록 질문을 하나씩 해 주세요."],
+  ["옆 반 선생님처럼","힌트부터 주세요","지금부터 디지털 도구를 잘 아는 옆 반 선생님처럼 답해 주세요. 답을 한 번에 다 알려 주지 말고, 제가 해 볼 수 있게 힌트부터 주세요."],
+  ["학생 입장에서","어디서 헷갈릴까","이 활동(또는 웹앱)을 처음 쓰는 [몇]학년 학생이라고 생각하고, 어디에서 헷갈릴지 세 가지만 알려 주세요."]]}
+];
+const VERIFY=[
+ ["틀릴 수 있는 부분","AI도 틀려요","지금까지 알려 주신 내용 중에 틀렸을 수 있거나 도구 버전에 따라 달라질 수 있는 부분이 있나요? 있다면 어느 부분인지 짚어 주세요."],
+ ["어디에서 확인하나요","공식 도움말 찾기","이 내용이 맞는지 제가 직접 확인하려면 어디를 보면 되나요? 도구의 공식 도움말에서 무엇을 검색하면 되는지 검색어도 알려 주세요."],
+ ["웹앱 점검 목록","학생에게 주기 전에","이 웹앱을 학생이 쓰기 전에 제가 직접 눌러 보며 확인할 목록을 만들어 주세요. 버튼, 점수나 결과, 저장, 화면 크기, 개인정보를 빠짐없이 넣어 주세요."],
+ ["개인정보·저작권","안전한지 점검하기","이 방법(또는 웹앱)으로 수업할 때 학생 개인정보나 저작권 면에서 조심할 점이 있나요? 학교나 교육청에 제가 확인해야 할 것도 알려 주세요."],
+ ["잘 안 될 때 대비","대안 준비하기","이 방법이 수업 시간에 잘 안 될 경우에 대비해 제가 준비해 둘 것을 알려 주세요."],
+ ["수업 메모로 정리","한 장짜리 메모","지금까지의 대화를 수업 전에 볼 한 장짜리 메모로 정리해 주세요. [하려는 것] 한 줄, [준비할 것] 세 개 이내, [순서] 다섯 개 이내, [주의할 점] 두세 개, [직접 확인할 것] 두세 개로 나누고, 대화에 없던 내용은 지어내지 말아 주세요."]
+];
+const EVALS=[
+ {n:"관련성",q:"내가 부탁한 것에 맞는 답이었나요?"},
+ {n:"이해 가능성",q:"내가 이해할 수 있는 말이었나요?"},
+ {n:"유용성",q:"실제로 문제를 푸는 데 쓸모가 있었나요?"}
+];
+const CHECKS=[
+ "AI가 알려 준 순서를 내 계정으로 처음부터 끝까지 직접 해 보았다.",
+ "도구의 공식 도움말이나 안내 영상에서 같은 내용을 찾아보았다.",
+ "학생 이름, 사진, 연락처 같은 개인정보를 AI에 입력하지 않았다.",
+ "학생이 쓸 기기에서도 같은 화면이 나오는지 확인했다.",
+ "웹앱을 만들었다면 모든 버튼을 눌러 보고, 이름·연락처를 입력받지 않는지 확인했다.",
+ "사용 연령, 학부모 동의 등 학교와 교육청의 지침을 확인했다.",
+ "수업 내용이 교과서와 성취기준에 맞는지 확인했다.",
+ "도구나 웹앱이 안 될 때 대신 할 활동을 준비했다."
+];
+const WORDS=[
+ ["생성형 AI","글·그림을 만드는 AI","질문을 하면 글, 그림, 표, 코드 같은 것을 새로 만들어서 답해 주는 인공지능이에요. ChatGPT, Gemini, 뤼튼, Claude 등이 있어요."],
+ ["프롬프트","AI에게 하는 말","AI에게 보내는 질문이나 부탁하는 글이에요. 이 화면에서 만드는 ‘질문’이 바로 프롬프트예요."],
+ ["도구적 도움 요청","필요한 만큼 똑똑하게","막힌 곳을 스스로 알아차리고, 어떤 도움이 필요한지 정한 뒤 꼭 필요한 만큼만 부탁하고, 받은 도움을 평가하는 방법이에요. 답만 대신 받아 가는 ‘실행적 도움 요청’과 달리, 문제를 푸는 힘이 내 것으로 남아요. 이 웹앱의 세 장이 이 순서를 따라요."],
+ ["환각","AI의 그럴듯한 틀린 답","AI가 사실이 아닌 내용을 사실처럼 자신 있게 말하는 것을 뜻해요. 그래서 3장 확인하기가 필요해요."],
+ ["웹앱","누리집에서 여는 프로그램","설치 없이 인터넷 주소(링크)만 열면 쓸 수 있는 프로그램이에요. 퀴즈 게임, 타이머, 투표 같은 것을 직접 만들 수 있어요."],
+ ["HTML 파일","웹앱의 설계도이자 본체","웹앱을 이루는 글자, 버튼, 움직임이 한 파일에 담긴 것이에요. AI에게 ‘하나의 HTML 파일로 만들어 줘’라고 하면 다루기 쉬워요."],
+ ["캔버스·아티팩트","AI 옆에 열리는 작업 화면","ChatGPT 캔버스, Gemini 캔버스, Claude 아티팩트처럼 AI가 만든 웹앱을 대화 옆에서 바로 실행해 보는 화면이에요."],
+ ["코드","컴퓨터에게 주는 명령","웹앱이 어떻게 움직일지 적은 글이에요. 직접 쓰지 않아도 되고, AI에게 ‘이 부분만 바꿔 줘’라고 말로 고칠 수 있어요."],
+ ["이 기기에 저장","내 브라우저에만 남는 기록","웹앱의 기록을 지금 쓰는 기기의 브라우저에만 저장하는 방식이에요. 다른 기기나 다른 사람에게는 보이지 않아요."],
+ ["계정·로그인","나를 구별하는 이름표","아이디와 비밀번호로 내 공간에 들어가는 것이에요. 나올 때는 로그아웃을 해요."],
+ ["링크","누르면 이동하는 주소","누르면 그 화면으로 바로 가는 인터넷 주소예요. 학생에게 자료나 웹앱을 나눠 줄 때 자주 써요."],
+ ["QR 코드","카메라로 찍는 네모 무늬","기기의 카메라로 비추면 링크로 바로 이동하는 네모난 무늬예요. 긴 주소를 입력하지 않아도 돼요."],
+ ["공유","다른 사람도 보게","내가 만든 자료를 다른 사람이 보거나 고칠 수 있게 열어 주는 것이에요. ‘보기만’ 또는 ‘편집 가능’을 고를 수 있어요."],
+ ["업로드·다운로드","올리기와 내려받기","내 기기의 파일을 누리집에 올리는 것이 업로드, 누리집의 파일을 내 기기에 저장하는 것이 다운로드예요."],
+ ["브라우저","인터넷을 보는 프로그램","크롬, 엣지, 웨일, 사파리처럼 누리집을 여는 프로그램이에요. 도구가 잘 안 되면 다른 브라우저로 열어 보기도 해요."],
+ ["복사·붙여넣기","Ctrl+C, Ctrl+V","글을 선택하고 Ctrl+C로 복사한 뒤, 넣을 자리를 누르고 Ctrl+V로 붙여넣어요. 이 웹앱은 이 방법으로 AI와 대화해요."]
+];
+const RULE_BLOCK=`[답하는 규칙] 이 대화가 끝날 때까지 지켜 주세요.
+- 쉬운 우리말 존댓말로 답하고, 전문 용어는 처음 나올 때 괄호 안에 짧게 풀이해 주세요.
+- 한 단계에 한 가지 행동만 쓰고, 설명은 한 번에 여섯 단계를 넘기지 말아 주세요. 더 있으면 "여기까지 해 보시고 다음을 물어봐 주세요"라고 끊어 주세요.
+- 제가 [3. 부탁하는 도움]에서 정한 범위만큼만 도와주세요. 그보다 많이 해 주지 말아 주세요.
+- 메뉴 이름이나 기능이 확실하지 않으면 지어내지 말고, 공식 도움말에서 확인하라고 알려 주세요.
+- 학생 이름, 사진, 연락처 같은 개인정보를 입력하지 않도록 필요할 때 알려 주세요.
+- 답의 마지막 줄에 "막히면 이렇게 물어보세요:"로 시작하는 다음 질문 예시를 하나 적어 주세요.`;
+const EXAMPLE_Q=`[나는 누구인가요]
+저는 초등학교 5학년 담임교사입니다. 디지털 도구와 AI를 거의 써 보지 않아서 아주 기초부터 알고 싶습니다.
+
+[1. 지금 막힌 곳]
+사회 수업에서 패들렛을 쓰려고 합니다. 하고 싶은 일이 있는데 어느 메뉴에서 무엇을 눌러야 하는지 찾지 못했습니다.
+
+[2. 막힌 이유]
+무엇을 해야 하는지는 알지만, 어떤 순서로 어떻게 해야 하는지 몰라서 막혔습니다.
+
+[3. 부탁하는 도움]
+지금 해야 할 다음 한 단계만 알려 주세요. 제가 해 보고 다시 물어보겠습니다.
+궁금한 내용: 그 기능이 있는 위치와 누르는 순서
+
+[이렇게 답해 주세요]
+- 전문 용어 없이 쉬운 말로 설명해 주세요.
+- 어느 화면에서 어떤 버튼을 누르는지까지 알려 주세요.
+- 확실하지 않은 내용은 확실하지 않다고 말해 주세요.
+
+${RULE_BLOCK}`;
+
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const st={track:"fix",grade:"",subj:"",level:"new",
+  sit:null,sTab:-1,app:null,aTab:-1,feats:[],who:"",device:"",mood:MOODS[0],save:"",maker:"",stage:null,
+  diag:null,scope:null,q1Dirty:false,done:[false,false,false],stTab:0,fuPick:null,word:null,ev:[0,0,0]};
+const smooth=()=>matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
+
+/* ---------- 공통 그리기 ---------- */
+function pills(el,list,get,set,after){
+  el.innerHTML=list.map(x=>`<button type="button" aria-pressed="${get()===x}">${esc(x)}</button>`).join("");
+  el.querySelectorAll("button").forEach(b=>b.onclick=()=>{set(get()===b.textContent?"":b.textContent);(after||refresh)()});
+}
+function tabs(el,groups,list,cur,selIdx,onPick){
+  const all=[["전체",list.length,-1]].concat(groups.map((n,i)=>[n,list.filter(x=>x.g===i).length,i]));
+  el.innerHTML=all.map(([n,c,i])=>{const has=selIdx!==null&&i!==-1&&list[selIdx].g===i;
+    return `<button type="button" class="tab" role="tab" aria-selected="${i===cur}" data-i="${i}">${esc(n)} <span class="n">${c}</span>${has?'<span class="dot" aria-label="고른 항목 있음"></span>':''}</button>`}).join("");
+  el.querySelectorAll(".tab").forEach(b=>b.onclick=()=>onPick(+b.dataset.i));
+}
+function chipList(el,list,isOn,onPick,tagFn){
+  el.innerHTML=list.map((x,i)=>x===null?"":`<button type="button" class="chip" aria-pressed="${isOn(i)}" data-i="${i}">${tagFn?`<span class="t">${esc(tagFn(x,i))}</span>`:""}<span class="k">${esc(x.n)}</span><span class="s">${esc(x.s)}</span></button>`).join("");
+  el.querySelectorAll(".chip").forEach(b=>b.onclick=()=>onPick(+b.dataset.i));
+}
+
+/* ---------- 준비 ---------- */
+function renderReady(){
+  document.querySelectorAll(".track").forEach(b=>b.setAttribute("aria-pressed",b.dataset.track===st.track));
+  pills($("grades"),GRADES,()=>st.grade,v=>{st.grade=v});
+  pills($("subjs"),SUBJS,()=>st.subj,v=>{st.subj=v});
+  document.querySelectorAll(".mode").forEach(b=>b.setAttribute("aria-pressed",b.dataset.level===st.level));
+}
+
+/* ---------- 1장 ① ---------- */
+function renderFix(){
+  tabs($("sTabs"),S_GROUPS,SITS,st.sTab,st.sit,i=>{st.sTab=i;renderFix()});
+  chipList($("sChips"),SITS.map(s=>st.sTab===-1||s.g===st.sTab?s:null),i=>st.sit===i,i=>{st.sit=i;refresh()});
+  const s=st.sit===null?null:SITS[st.sit];
+  $("sDetail").innerHTML=s?`<p class="lead"><b>${esc(s.n)}</b> · ${esc(S_GROUPS[s.g])}</p><dl class="kv"><dt>막힌 곳</dt><dd>${esc(s.ask)}</dd><dt>궁금한 내용</dt><dd>${esc(s.want)}</dd></dl>`:`<p class="empty">상황을 고르면 막힌 곳이 여기에 정리돼요.</p>`;
+  pills($("tools"),TOOLS,()=>$("toolInput").value.trim(),v=>{$("toolInput").value=v});
+}
+function renderApp(){
+  tabs($("aTabs"),A_GROUPS,APPS,st.aTab,st.app,i=>{st.aTab=i;renderApp()});
+  chipList($("aChips"),APPS.map(a=>st.aTab===-1||a.g===st.aTab?a:null),i=>st.app===i,i=>{
+    if(st.app!==i){st.app=i;st.feats=APPS[i].feats.slice(0,3)}refresh()});
+  const a=st.app===null?null:APPS[st.app];
+  $("aDetail").innerHTML=a?`<p class="lead"><b>${esc(a.n)}</b> · ${esc(A_GROUPS[a.g])} — ${esc(a.goal?a.goal+" 웹앱":"원하는 웹앱을 아래에 설명해 주세요")}</p>`:`<p class="empty">웹앱 종류를 고르면 넣을 수 있는 기능이 아래에 나와요.</p>`;
+  $("fChipsApp").innerHTML=a?a.feats.map((f,i)=>`<button type="button" class="chip" aria-pressed="${st.feats.includes(f)}" data-i="${i}"><span class="k">${esc(f)}</span></button>`).join(""):`<p class="empty">먼저 웹앱 종류를 골라 주세요.</p>`;
+  $("fChipsApp").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{const f=a.feats[+b.dataset.i];st.feats=st.feats.includes(f)?st.feats.filter(x=>x!==f):a.feats.filter(x=>x===f||st.feats.includes(x));refresh()});
+  pills($("who"),WHO,()=>st.who,v=>{st.who=v});
+  pills($("device"),DEVICE,()=>st.device,v=>{st.device=v});
+  pills($("mood"),MOODS,()=>st.mood,v=>{st.mood=v||MOODS[0]});
+  pills($("save"),SAVES,()=>st.save,v=>{st.save=v});
+  pills($("maker"),MAKERS,()=>st.maker,v=>{st.maker=v});
+  chipList($("stageChips"),STAGES,i=>st.stage===i,i=>{st.stage=i;st.diag=STAGES[i].d;st.scope=STAGES[i].p;refresh()});
+}
+/* ---------- 1장 ②③ ---------- */
+function renderDiagScope(){
+  chipList($("diagChips"),DIAG,i=>st.diag===i,i=>{st.diag=st.diag===i?null:i;refresh()},x=>x.t);
+  const SC=st.track==="app"?SCOPE_APP:SCOPE_FIX;
+  chipList($("scopeChips"),SC,i=>st.scope===i,i=>{st.scope=st.scope===i?null:i;refresh()});
+  const ph=st.track==="app"?(st.app!==null?APPS[st.app].ph:"웹앱 종류를 고르면 예시가 보여요."):(st.sit!==null?SITS[st.sit].ph:"위에서 상황을 고르면 여기에 예시가 보여요.");
+  $("detail").placeholder=ph;
+  const needOwn=st.scope!==null&&((st.track==="fix"&&st.scope===3)||(st.track==="app"&&st.scope===3));
+  $("detailHint").textContent=needOwn?"· 꼭 써 주세요. "+(st.track==="app"?"더하고 싶은 기능 한 가지를 적어요.":"내가 생각한 방법을 순서대로 적어요."):"· 한두 문장이면 충분해요.";
+}
+
+/* ---------- 질문 만들기 ---------- */
+function who(){
+  const w=st.grade==="교과전담"?"초등학교 교과전담 교사":st.grade?`초등학교 ${st.grade} 담임교사`:"초등학교 교사";
+  const lv=st.level==="new"?"디지털 도구와 AI를 거의 써 보지 않아서 아주 기초부터 알고 싶습니다.":"디지털 도구를 몇 번 써 보았지만 아직 익숙하지 않습니다.";
+  return `[나는 누구인가요]\n저는 ${w}입니다. ${lv}`;
+}
+function styleLines(){
+  return st.level==="new"
+    ?["전문 용어 없이 쉬운 말로 설명해 주세요.","어느 화면에서 어떤 버튼을 누르는지까지 알려 주세요.","확실하지 않은 내용은 확실하지 않다고 말해 주세요."]
+    :["어려운 용어는 짧게 풀이해 주세요.","핵심 순서 위주로 알려 주세요.","확실하지 않은 내용은 확실하지 않다고 말해 주세요."];
+}
+function buildFix(){
+  const s=SITS[st.sit],tool=$("toolInput").value.trim(),more=$("detail").value.trim();
+  const where=(st.subj?`${st.subj} 수업에서 `:"수업에서 ")+(tool?`${tool}을(를) 쓰려고 합니다. `:"디지털 도구를 쓰려고 합니다. ");
+  const d=st.diag===null?null:DIAG[st.diag], p=st.scope===null?null:SCOPE_FIX[st.scope];
+  return `${who()}
+
+[1. 지금 막힌 곳]
+${where}${s.ask}
+
+[2. 막힌 이유]
+${d?d.q:"아직 막힌 이유를 정확히 모르겠습니다. 어떤 부분을 모르는지 먼저 함께 짚어 주세요."}
+
+[3. 부탁하는 도움]
+${p?p.q+"\n궁금한 내용: "+s.want:s.want}${more?"\n\n[더 알려 드릴 상황]\n"+more:""}
+
+[이렇게 답해 주세요]
+${styleLines().map(x=>"- "+x).join("\n")}
+
+${RULE_BLOCK}`;
+}
+function buildApp(){
+  const a=APPS[st.app],more=$("detail").value.trim(),topic=$("appTopic").value.trim(),goal=$("appGoal").value.trim();
+  const g=st.grade&&st.grade!=="교과전담"?st.grade:"초등";
+  const stg=st.stage===null?null:STAGES[st.stage], d=st.diag===null?null:DIAG[st.diag], p=st.scope===null?null:SCOPE_APP[st.scope];
+  const kind=a.goal?`${a.n} (${a.goal} 웹앱)`:"직접 정한 웹앱 (아래 [더 알려 드릴 상황] 참고)";
+  const spec=[
+    `종류: ${kind}`,
+    `교과·주제: ${topic||(st.subj?st.subj:"[교과·단원]")}`,
+    `쓰임: ${goal||"[이 웹앱으로 하려는 일]"}`,
+    `대상: ${g==="초등"?"초등학생":"초등학교 "+g+" 학생"}${st.who?", "+st.who+" 사용":""}`,
+    st.device?`기기: ${st.device}`:null,
+    `꼭 넣을 기능: ${st.feats.length?st.feats.map((f,i)=>`${i+1}) ${f}`).join(" "):"[넣고 싶은 기능]"}`,
+    `화면 분위기: ${st.mood}, 큰 글씨와 큰 버튼`,
+    `기록 저장: ${st.save||"저장하지 않아요"}`,
+    st.maker&&st.maker!=="아직 모르겠어요"?`만들 곳: ${st.maker}`:null
+  ].filter(Boolean).map(x=>"- "+x).join("\n");
+  return `${who()}
+
+[1. 지금 막힌 곳]
+${stg?stg.q:"수업에 쓸 웹앱을 만들고 싶은데 어디서부터 시작해야 할지 모르겠습니다."} 만들고 싶은 것은 '${a.n}' 웹앱입니다.
+
+[2. 막힌 이유]
+${d?d.q:"아직 막힌 이유를 정확히 모르겠습니다. 어떤 부분을 모르는지 먼저 함께 짚어 주세요."}
+
+[3. 부탁하는 도움]
+${p?p.q:SCOPE_APP[0].q}
+
+[만들고 싶은 웹앱]
+${spec}${more?"\n\n[더 알려 드릴 상황]\n"+more:""}
+
+[웹앱을 만들 때 꼭 지켜 주세요]
+- 하나의 HTML 파일로, 한국어로 만들어 주세요.
+- 로그인, 학생 이름·연락처 입력, 외부 서버로 보내는 기능은 넣지 마세요.
+- 다른 사람의 그림·캐릭터·음악은 쓰지 말고 도형과 이모지로 꾸며 주세요.
+- 초등학생이 읽을 수 있는 쉬운 말과 큰 버튼으로 만들어 주세요.
+
+${RULE_BLOCK}`;
+}
+function ready(){return st.track==="fix"?st.sit!==null:st.app!==null}
+function compose(force){
+  if(!ready()){$("q1").value=EXAMPLE_Q;return}
+  if(st.q1Dirty&&!force)return;
+  $("q1").value=st.track==="fix"?buildFix():buildApp();st.q1Dirty=false;
+}
+function renderAnatomy(){
+  const parts=[["나는 누구",!!st.grade],["① 막힌 곳",ready()&&(st.track==="fix"||st.stage!==null)],["② 막힌 이유",st.diag!==null],["③ 부탁할 도움",st.scope!==null],["답하는 규칙",true]];
+  $("anatomy").innerHTML=parts.map(([n,on])=>`<span class="${on?"on":""}">${on?"✓ ":""}${esc(n)}</span>`).join("");
+  $("lens1").classList.toggle("ok",ready()&&(st.track==="fix"||st.stage!==null));
+  $("lens2").classList.toggle("ok",st.diag!==null);
+  $("lens3").classList.toggle("ok",st.scope!==null);
+}
+function renderVersus(){
+  if(st.track==="app"){
+    const a=st.app===null?"게임 웹앱":APPS[st.app].n+" 웹앱";
+    $("vsNo").textContent=`${a} 만들어 줘.`;
+    $("vsYes").textContent=st.app===null?"5학년 사회 복습 퀴즈 게임을 만들고 싶은데, 무엇을 넣을지 정하지 못했어요. 코드는 아직 말고 화면과 기능부터 제안해 주세요."
+      :`${$("appTopic").value.trim()||"우리 반 수업"}에 쓸 ${a}을 만들고 싶어요. ${st.stage!==null?"지금은 ‘"+STAGES[st.stage].n+"’ 단계예요. ":""}${st.scope!==null?"부탁할 도움: "+SCOPE_APP[st.scope].n+".":"코드는 아직 말고 화면과 기능부터 제안해 주세요."}`;
+  }else{
+    const tool=$("toolInput").value.trim()||"패들렛";
+    $("vsNo").textContent=`${tool} 사용법 알려 줘.`;
+    $("vsYes").textContent=st.sit===null?"패들렛에서 학생 댓글 기능을 켜고 싶은데 설정 위치를 모르겠어요. 다음 한 단계만 알려 주세요."
+      :`${tool}을(를) 쓰는데 ‘${SITS[st.sit].n}’ 상황에서 막혔어요. ${st.diag!==null?"막힌 이유는 "+DIAG[st.diag].n+"예요. ":""}${st.scope!==null?"부탁할 도움: "+SCOPE_FIX[st.scope].n+".":"다음 한 단계만 알려 주세요."}`;
+  }
+}
+function refresh(){
+  renderReady();
+  $("fixPane").hidden=st.track!=="fix";$("appPane").hidden=st.track!=="app";
+  $("lens1Title").textContent=st.track==="fix"?"지금 막힌 곳 알아차리기":"만들 웹앱과 막힌 지점 알아차리기";
+  if(st.track==="fix")renderFix();else renderApp();
+  renderDiagScope();compose();renderAnatomy();renderVersus();
+  const ok=ready();
+  $("go1").setAttribute("aria-disabled",!ok);
+  $("go1Note").textContent=ok?"질문이 준비됐어요. 복사해서 AI에 붙여넣어 보세요.":(st.track==="fix"?"①에서 막힌 곳을 하나 골라 주세요.":"①에서 만들 웹앱 종류를 하나 골라 주세요.");
+  $("q1Note").textContent=ok?"[ ] 표시가 남아 있으면 내 상황으로 바꿔 써 주세요. 상자 안에서 자유롭게 고칠 수 있어요.":"지금은 예시 질문이에요. ①에서 하나를 고르면 내 질문으로 바뀌어요.";
+  $("say1").innerHTML=!ok?"하나씩 골라 보세요. 고를 때마다 질문 상자가 <b>저절로</b> 자라요!"
+    :st.diag===null?"좋아요! 이제 <b>② 막힌 이유</b>를 골라 보세요. 이유를 알면 AI가 엉뚱한 답을 덜 해요."
+    :st.scope===null?"거의 다 왔어요. <b>③ 어디까지 도와 달라고 할지</b> 정하면 필요한 만큼만 도움을 받아요."
+    :"멋진 질문이 완성됐어요! 질문 상자를 한 번 읽고 <b>복사</b>해 보세요.";
+}
+function markDone(i){st.done[i]=true;renderMap()}
+function renderMap(){
+  const first=st.done.indexOf(false);
+  [1,2,3].forEach(n=>{const el=$("slot"+n);el.classList.toggle("on",st.done[n-1]);el.classList.toggle("now",!st.done[n-1]&&first===n-1)});
+  if(typeof renderStations==="function")renderStations();
+}
+
+/* ---------- 복사·토스트 ---------- */
+let toastT;
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2600)}
+function copyText(text,selEl,okMsg){
+  const ok=()=>toast(okMsg||"복사했어요! 쓰고 있는 AI에 붙여넣어 보세요.");
+  const fail=()=>{if(selEl&&selEl.select){selEl.focus();selEl.select()}toast("자동 복사가 안 돼요. 선택된 글자를 Ctrl+C로 복사해 주세요.")};
+  const fallback=()=>{try{const ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();const r=document.execCommand("copy");ta.remove();r?ok():fail()}catch(e){fail()}};
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,fallback)}else fallback()}catch(e){fallback()}
+}
+
+/* ---------- 이벤트: 준비·1장 ---------- */
+document.querySelectorAll(".track").forEach(b=>b.onclick=()=>{
+  if(st.track===b.dataset.track)return;
+  st.track=b.dataset.track;st.diag=null;st.scope=null;st.q1Dirty=false;refresh();
+  toast(st.track==="app"?"웹앱 만들기를 골랐어요. 1장에서 만들 웹앱을 골라 주세요.":"막힌 문제 해결하기를 골랐어요.");
+});
+document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>{st.level=b.dataset.level;refresh()});
+["toolInput","detail","appTopic","appGoal"].forEach(id=>$(id).addEventListener("input",()=>{if(id==="toolInput")renderFix();compose();renderVersus()}));
+$("q1").addEventListener("input",()=>{if(ready())st.q1Dirty=true});
+$("regen").onclick=()=>{compose(true);toast(ready()?"질문을 처음 상태로 되돌렸어요.":"예시 질문이에요. ①에서 골라 주세요.")};
+$("go1").onclick=()=>{
+  if(!ready()){toast($("go1Note").textContent);$("lens1").scrollIntoView({behavior:smooth()});return}
+  const q=$("q1").value.trim();if(!q){toast("질문 상자가 비어 있어요.");return}
+  if(st.track==="fix"&&st.scope===3&&!$("detail").value.trim()){toast("‘내 방법 점검’을 골랐다면 내가 생각한 방법을 ‘더 알려 줄 상황’에 적어 주세요.");$("detail").focus();return}
+  if(st.track==="app"&&st.scope===3&&!$("detail").value.trim()){toast("더하고 싶은 기능 한 가지를 ‘더 알려 줄 상황’에 적어 주세요.");$("detail").focus();return}
+  logEvent("q",st.track==="fix"?{t:"f",s:st.sit,x:st.diag,p:st.scope}:{t:"a",a:st.app,g:st.stage,x:st.diag,p:st.scope});
+  copyText(q,$("q1"),"질문을 복사했어요! AI의 새 대화창에 붙여넣어 보세요.");
+  markDone(0);$("next1").hidden=false;
+};
+
+/* ---------- 2장 ---------- */
+function renderStrats(){
+  $("stTabs").innerHTML=STRATS.map((s,i)=>`<button type="button" class="tab" role="tab" aria-selected="${i===st.stTab}" data-i="${i}">${esc(s.n)} <span class="n">${esc(s.t)}</span></button>`).join("");
+  $("stTabs").querySelectorAll(".tab").forEach(b=>b.onclick=()=>{st.stTab=+b.dataset.i;renderStrats()});
+  const S=STRATS[st.stTab];
+  $("stDesc").textContent=S.d;
+  $("fuChips").innerHTML=S.items.map((f,i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="${st.fuPick&&st.fuPick[0]===st.stTab&&st.fuPick[1]===i}"><span class="t">${esc(S.t)}</span><span class="k">${esc(f[0])}</span><span class="s">${esc(f[1])}</span></button>`).join("");
+  $("fuChips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i;st.fuPick=[st.stTab,i];renderStrats();
+    const box=$("followBox");box.value=S.items[i][2];box.focus();
+    const m=box.value.indexOf("[");if(m>-1){const n=box.value.indexOf("]",m);try{box.setSelectionRange(m,n+1)}catch(e){}}
+  });
+}
+$("followBox").addEventListener("input",()=>{if(!$("followBox").value.trim()){st.fuPick=null;renderStrats()}});
+$("go2").onclick=()=>{
+  const box=$("followBox"),t=box.value.trim();
+  if(!t){toast("위에서 문장을 하나 고르거나 직접 써 주세요.");return}
+  if(/\[[^\]]+\]/.test(t)){toast("[ ] 표시가 남아 있어요. 그 자리를 내 상황으로 바꿔 써 주세요.");box.focus();const m=t.indexOf("[");try{box.setSelectionRange(m,t.indexOf("]",m)+1)}catch(e){}return}
+  st.lastStrat=st.fuPick?st.fuPick[0]:-1;
+  logEvent("f",{s:st.fuPick?st.fuPick[0]:null});
+  copyText(t,box,"복사했어요! 처음 질문했던 AI 대화창에 이어서 붙여넣어 주세요.");
+  markDone(1);
+};
+$("toStep3").onclick=()=>markDone(1);
+
+/* ---------- 3장 ---------- */
+function renderVerify(){
+  $("vChips").innerHTML=VERIFY.map((f,i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="false"><span class="k">${esc(f[0])}</span><span class="s">${esc(f[1])}</span></button>`).join("");
+  $("vChips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{
+    $("vChips").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));
+    $("verifyBox").value=VERIFY[+b.dataset.i][2];$("verifyBox").focus();
+  });
+}
+$("go3").onclick=()=>{
+  const t=$("verifyBox").value.trim();
+  if(!t){toast("위에서 문장을 하나 고르거나 직접 써 주세요.");return}
+  logEvent("v");copyText(t,$("verifyBox"),"복사했어요! 같은 AI 대화창에 이어서 붙여넣어 주세요.");
+};
+function renderEvals(){
+  $("evals").innerHTML=EVALS.map((e,i)=>`<div class="ev"><b>${esc(e.n)}</b><p>${esc(e.q)}</p><div class="dots" role="group" aria-label="${esc(e.n)} 점수">${[1,2,3,4,5].map(v=>`<button type="button" data-e="${i}" data-v="${v}" aria-pressed="${st.ev[i]===v}" aria-label="${v}점">${v}</button>`).join("")}</div></div>`).join("");
+  $("evals").querySelectorAll(".dots button").forEach(b=>b.onclick=()=>{st.ev[+b.dataset.e]=+b.dataset.v;renderEvals()});
+}
+$("saveEval").onclick=()=>{
+  if(st.ev.some(v=>!v)){toast("관련성, 이해 가능성, 유용성을 모두 골라 주세요.");return}
+  logEvent("e",{r:st.ev.slice(),w:$("selfDid").value.trim().length>0?1:0,s:st.lastStrat==null?null:st.lastStrat,t:st.track==="app"?"a":"f"});
+  $("evalNote").textContent=`평가를 남겼어요 (${st.ev.join(" · ")}). 다음 도움을 받은 뒤에도 다시 남길 수 있어요.`;
+  st.ev=[0,0,0];renderEvals();markDone(2);toast("평가를 남겼어요. 스스로 판단하는 힘이 자라고 있어요!");
+};
+
+/* ---------- 확인표 ---------- */
+const KEY="ai-question-guide-check-v4";
+let checked=[];try{checked=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){checked=[]}
+$("items").innerHTML=CHECKS.map((c,i)=>`<li><label><input type="checkbox" id="chk${i}" ${checked[i]?"checked":""}><span>${esc(c)}</span></label></li>`).join("");
+function syncCheck(){
+  const v=CHECKS.map((_,i)=>$("chk"+i).checked),n=v.filter(Boolean).length;
+  $("cnt").textContent=`${n} / ${CHECKS.length}개`;$("barFill").style.width=(n/CHECKS.length*100)+"%";
+  $("bar").setAttribute("aria-valuenow",n);$("doneMsg").hidden=n!==CHECKS.length;
+  try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}
+  renderRecord();
+}
+CHECKS.forEach((_,i)=>$("chk"+i).addEventListener("change",syncCheck));
+$("resetCheck").onclick=()=>{CHECKS.forEach((_,i)=>$("chk"+i).checked=false);syncCheck();toast("확인표를 초기화했어요.")};
+
+/* ---------- 낱말 풀이 ---------- */
+function renderWords(){
+  $("wChips").innerHTML=WORDS.map((w,i)=>`<button type="button" class="chip" aria-pressed="${st.word===i}" data-i="${i}"><span class="k">${esc(w[0])}</span><span class="s">${esc(w[1])}</span></button>`).join("");
+  $("wChips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{st.word=+b.dataset.i;renderWords()});
+  const w=st.word===null?null:WORDS[st.word];
+  $("wDetail").innerHTML=w?`<p class="lead"><b>${esc(w[0])}</b> · ${esc(w[1])}</p><p>${esc(w[2])}</p>`:`<p class="empty">낱말을 누르면 쉬운 설명이 여기에 나와요.</p>`;
+}
+
+/* ---------- 처음부터 다시 ---------- */
+let armT=null;
+$("restart").onclick=()=>{
+  const b=$("restart");
+  if(!armT){b.textContent="한 번 더 누르면 새로 시작해요";armT=setTimeout(()=>{b.textContent="처음부터 다시";armT=null},3500);return}
+  clearTimeout(armT);armT=null;b.textContent="처음부터 다시";
+  Object.assign(st,{sit:null,sTab:-1,app:null,aTab:-1,feats:[],who:"",device:"",mood:MOODS[0],save:"",maker:"",stage:null,diag:null,scope:null,q1Dirty:false,done:[false,false,false],fuPick:null,ev:[0,0,0]});
+  ["toolInput","detail","appTopic","appGoal","followBox","verifyBox","selfDid"].forEach(id=>$(id).value="");
+  $("next1").hidden=true;$("evalNote").textContent="";
+  refresh();renderStrats();renderVerify();renderEvals();renderMap();
+  toast("새로 시작해요. 확인표와 참여 기록은 그대로 남겨 두었어요.");
+  location.hash="ready";
+};
+
+/* ---------- 연구 참여 기록 (이 기기에만, 질문 내용은 저장하지 않음) ---------- */
+const LKEY="ai-question-guide-log";
+let LOG={code:"",ev:[],ai:[]};
+try{const o=JSON.parse(localStorage.getItem(LKEY));if(o&&Array.isArray(o.ev))LOG={code:String(o.code||""),ev:o.ev,ai:Array.isArray(o.ai)?o.ai:[]}}catch(e){}
+const AIS=["ChatGPT","Gemini","뤼튼","Claude","Copilot","기타"];
+function saveLog(){try{localStorage.setItem(LKEY,JSON.stringify(LOG))}catch(e){}}
+function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function logEvent(k,extra){LOG.ev.push(Object.assign({},extra||{},{d:today(),k}));if(LOG.ev.length>3000)LOG.ev=LOG.ev.slice(-3000);saveLog();renderRecord()}
+function renderAIs(){
+  $("aiUsed").innerHTML=AIS.map(a=>`<button type="button" aria-pressed="${LOG.ai.includes(a)}">${esc(a)}</button>`).join("");
+  $("aiUsed").querySelectorAll("button").forEach(b=>b.onclick=()=>{const a=b.textContent;LOG.ai=LOG.ai.includes(a)?LOG.ai.filter(x=>x!==a):AIS.filter(x=>x===a||LOG.ai.includes(x));saveLog();renderAIs();renderRecord()});
+}
+function renderRecord(){
+  if(!$("recBox"))return;
+  const ev=LOG.ev,days=[...new Set(ev.map(e=>e.d))].sort();
+  const qs=ev.filter(e=>e.k==="q"),fx=qs.filter(e=>e.t!=="a"&&SITS[e.s]),ap=qs.filter(e=>e.t==="a"&&APPS[e.a]);
+  const cat=S_GROUPS.map((_,i)=>fx.filter(e=>SITS[e.s].g===i).length);
+  const count=(arr,key,list,name)=>{const m={};arr.forEach(e=>{if(e[key]!=null&&list[e[key]])m[e[key]]=(m[e[key]]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([i,c])=>`  - ${name(list[i])}: ${c}회`)};
+  const dg=DIAG.map((x,i)=>`${x.t} ${qs.filter(e=>e.x===i).length}`).join(" / ");
+  const fu=ev.filter(e=>e.k==="f"),fs=STRATS.map((x,i)=>`${x.t} ${fu.filter(e=>e.s===i).length}`).join(" / ")+` / 직접 씀 ${fu.filter(e=>e.s==null).length}`;
+  const evs=ev.filter(e=>e.k==="e"&&Array.isArray(e.r)),avg=i=>evs.length?(evs.reduce((a,e)=>a+e.r[i],0)/evs.length).toFixed(1):"-";
+  const chk=CHECKS.filter((_,i)=>$("chk"+i)&&$("chk"+i).checked).length;
+  $("recBox").value=[
+    `[웹앱 사용 기록] 참여 코드: ${LOG.code||"(아직 적지 않음)"}`,
+    `사용한 날: ${days.length}일${days.length?" ("+days.map(d=>d.slice(5).replace("-","/")).join(", ")+")":""}`,
+    `1장 이해하기(질문 복사): ${qs.length}회 (막힌 문제 해결 ${fx.length} / 웹앱 만들기 ${ap.length})`,
+    `  범주별: ${S_GROUPS.map((g,i)=>`${g} ${cat[i]}`).join(" / ")} / 웹앱 만들기 ${ap.length}`,
+    ...count(fx,"s",SITS,x=>`${S_GROUPS[x.g]} > ${x.n}`),
+    ...count(ap,"a",APPS,x=>`웹앱 만들기 > ${x.n}`),
+    `  막힌 이유: ${dg} / 고르지 않음 ${qs.filter(e=>e.x==null).length}`,
+    `2장 다시 묻기: ${fu.length}회 (${fs})`,
+    `3장 확인 질문: ${ev.filter(e=>e.k==="v").length}회`,
+    `3장 도움 평가: ${evs.length}회 (평균 관련성 ${avg(0)} / 이해 가능성 ${avg(1)} / 유용성 ${avg(2)})`,
+    ...evs.map((e,i)=>`  - 평가${i+1} (${e.d.slice(5).replace("-","/")}, ${e.t==="a"?"웹앱 만들기":"막힌 문제 해결"}, 직전 전략: ${e.s==null?"다시 묻기 없음":e.s===-1?"직접 씀":STRATS[e.s]?STRATS[e.s].t:"-"}): ${e.r.join("/")}${e.w?", 직접 해낸 것 적음":""}`),
+    `수업 전 확인표: ${chk} / ${CHECKS.length}개`,
+    `주로 쓴 AI: ${LOG.ai.length?LOG.ai.join(", "):"(아직 고르지 않음)"}`
+  ].join("\n");
+}
+$("pcode").value=LOG.code;
+$("pcode").addEventListener("input",()=>{LOG.code=$("pcode").value.trim().toUpperCase();saveLog();renderRecord()});
+$("copyRec").onclick=()=>{
+  if(!LOG.code){toast("먼저 참여 코드를 적어 주세요.");$("pcode").focus();return}
+  copyText($("recBox").value,$("recBox"),"기록을 복사했어요. 사후 조사 설문의 기록 칸에 붙여넣어 주세요.");
+};
+let clearT=null;
+$("clearRec").onclick=()=>{
+  const b=$("clearRec");
+  if(!clearT){b.textContent="한 번 더 누르면 기록이 모두 지워져요";clearT=setTimeout(()=>{b.textContent="기록 지우기";clearT=null},3500);return}
+  clearTimeout(clearT);clearT=null;b.textContent="기록 지우기";
+  LOG.ev=[];saveLog();renderRecord();toast("사용 기록을 지웠어요. 참여 코드는 그대로 두었어요.");
+};
+
+
+/* ---------- 홈페이지 화면 전환·그림·글자 크기 ---------- */
+const VIEWS=["home","ready","step1","step2","step3","help","record"];
+function fillMascots(){
+  document.querySelectorAll("[data-mascot]").forEach(el=>{
+    const src=MEDIA[el.dataset.mascot];
+    el.innerHTML=src?`<img src="${esc(src)}" alt="">`:`<svg viewBox="0 0 120 120" aria-hidden="true"><use href="#guide"/></svg>`;
+  });
+  if(MEDIA.heroBg){$("heroBg").src=MEDIA.heroBg;$("heroBg").hidden=false}
+  if(MEDIA.introVideo){const v=$("introVideo");v.src=MEDIA.introVideo;if(MEDIA.introPoster)v.poster=MEDIA.introPoster;$("videoWrap").hidden=false}
+}
+let pendingAnchor=null;
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  const v=VIEWS.includes(h)?h:(h==="words"?"help":"home");
+  if(h==="words")pendingAnchor="words";
+  document.querySelectorAll(".view").forEach(s=>s.hidden=s.dataset.view!==v);
+  document.querySelectorAll(".nav a").forEach(a=>{if(a.dataset.to===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  const cur=document.querySelector(".nav a[aria-current]");if(cur)cur.scrollIntoView({block:"nearest",inline:"nearest"});
+  if(pendingAnchor&&$(pendingAnchor)){const t=$(pendingAnchor);pendingAnchor=null;setTimeout(()=>t.scrollIntoView({behavior:smooth(),block:"start"}),30)}
+  else window.scrollTo(0,0);
+  if(v==="record")renderRecord();
+}
+document.querySelectorAll("a[data-anchor]").forEach(a=>a.addEventListener("click",()=>{pendingAnchor=a.dataset.anchor;if(location.hash===a.getAttribute("href"))route()}));
+window.addEventListener("hashchange",route);
+function renderStations(){
+  const first=st.done.indexOf(false),lab=["지금 할 차례","아직이에요","해냈어요"];
+  [1,2,3].forEach(n=>{const el=$("stn"+n);if(!el)return;const on=st.done[n-1],now=!on&&first===n-1;
+    el.classList.toggle("on",on);el.classList.toggle("now",now);el.querySelector(".state").textContent=on?"✓ 해냈어요":now?"지금 할 차례":"아직이에요"});
+  $("ctaGo").textContent=first===-1?"세 장 모두 해냈어요 · 다시 보기":first===0?"1장 바로 펼치기":`${first+1}장 이어서 하기`;
+  $("ctaGo").setAttribute("href",first<=0?"#step1":"#step"+(first+1));
+}
+const FKEY="ai-question-guide-fs";
+function setFs(z){document.documentElement.style.setProperty("--fsz",z);document.querySelectorAll(".fs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.fs===String(z)));try{localStorage.setItem(FKEY,String(z))}catch(e){}}
+document.querySelectorAll(".fs button").forEach(b=>b.onclick=()=>setFs(b.dataset.fs));
+try{const z=localStorage.getItem(FKEY);if(z&&["1","1.12","1.25"].includes(z))setFs(z)}catch(e){}
+fillMascots();
+
+refresh();renderStrats();renderVerify();renderEvals();renderWords();renderAIs();syncCheck();renderMap();route();
+
+}
+</script>
+</body>
+</html>
+
+</body></html>
