@@ -282,7 +282,7 @@ h3.sub::before{content:"";width:12px;height:12px;background:var(--pop);clip-path
         <h1>AI에게 <em>어떻게</em><br>물어볼까요?</h1>
         <p class="lead">설정 메뉴가 안 보일 때, 수업에 쓸 퀴즈 게임을 만들고 싶을 때. 막힌 곳을 고르기만 하면 AI에게 보낼 질문이 만들어져요. <b>이해하기 → 다시 묻기 → 확인하기</b> 세 장만 넘기면 돼요.</p>
         <div class="cta"><a class="btn popb" href="#ready" id="ctaStart">지금 시작하기</a><a class="btn ghost" href="#step1" id="ctaGo">1장 바로 펼치기</a></div>
-        <span class="pill"><i></i>만든 질문을 평소 쓰는 AI(ChatGPT, Gemini, 뤼튼 등)에 붙여넣어 써요</span>
+        <span class="pill" id="modePill"><i></i>만든 질문을 평소 쓰는 AI(ChatGPT, Gemini, 뤼튼 등)에 붙여넣어 써요</span>
       </div>
       <div class="scene" aria-label="노트북 화면 속 세 말풍선과 길잡이 선생님 그림">
         <svg class="desk" viewBox="0 0 500 400" aria-hidden="true">
@@ -414,6 +414,7 @@ h3.sub::before{content:"";width:12px;height:12px;background:var(--pop);clip-path
             <div class="anatomy" id="anatomy" aria-label="질문에 들어간 재료"></div>
             <textarea id="q1" class="big" aria-label="AI에게 보낼 질문" spellcheck="false"></textarea>
             <p class="note" id="q1Note">지금은 예시 질문이에요.</p></div>
+          <button class="go api-only" id="ask1" type="button" aria-disabled="true" hidden>AI에게 바로 묻기</button>
           <button class="go" id="go1" type="button" aria-disabled="true">질문 복사하기</button>
           <p class="go-note" id="go1Note">①에서 막힌 곳을 하나 골라 주세요.</p>
           <div class="row"><button class="btn ghost" id="regen" type="button">질문 처음 상태로 되돌리기</button></div>
@@ -426,6 +427,7 @@ h3.sub::before{content:"";width:12px;height:12px;background:var(--pop);clip-path
             </ol></details>
           <div class="next" id="next1" hidden><p>AI의 답을 받으셨나요? 한 번에 딱 맞지 않아도 괜찮아요.</p><a class="btn popb" href="#step2">2장 펼치기</a></div>
         </div>
+        <div class="chat-slot" data-for="step1"></div>
       </aside>
     </div>
     <div class="pager"><a class="btn ghost" href="#ready">준비로</a><a class="btn popb" href="#step2">2장 다시 묻기로</a></div>
@@ -446,9 +448,11 @@ h3.sub::before{content:"";width:12px;height:12px;background:var(--pop);clip-path
       <aside class="aside"><div class="card">
         <div class="field"><label for="followBox">AI에게 다시 물어볼 말 <span class="hint">· [ ] 표시는 내 상황으로 바꿔 써요.</span></label>
           <textarea id="followBox" class="mid" style="min-height:200px" maxlength="800" placeholder="예: 3번 단계에서 막혔어요. 지금 제 화면에는 '새로 만들기' 버튼만 보여요."></textarea></div>
+        <button class="go api-only" id="ask2" type="button" hidden>AI에게 바로 다시 묻기</button>
         <button class="go" id="go2" type="button">이 문장 복사하기</button>
         <div class="next"><p>방법을 알 것 같다면, 받은 도움을 평가하고 확인해요.</p><a class="btn popb" href="#step3" id="toStep3">3장 펼치기</a></div>
-      </div></aside>
+      </div>
+      <div class="chat-slot" data-for="step2"></div></aside>
     </div>
     <div class="pager"><a class="btn ghost" href="#step1">1장으로</a><a class="btn popb" href="#step3">3장 확인하기로</a></div>
   </div>
@@ -486,8 +490,9 @@ h3.sub::before{content:"";width:12px;height:12px;background:var(--pop);clip-path
           <h3 class="sub">AI에게 확인 질문하기</h3>
           <div class="chips" id="vChips"></div>
           <div class="field"><label for="verifyBox">AI에게 보낼 확인 질문</label><textarea id="verifyBox" class="mid" maxlength="800" placeholder="위에서 하나를 누르면 문장이 들어가요."></textarea></div>
-          <div class="row"><button class="btn" id="go3" type="button">이 문장 복사하기</button></div>
+          <div class="row"><button class="btn popb api-only" id="ask3" type="button" hidden>AI에게 바로 확인 질문하기</button><button class="btn" id="go3" type="button">이 문장 복사하기</button></div>
         </div>
+        <div class="chat-slot" data-for="step3"></div>
         <div class="card">
           <h3 class="sub">받은 도움 평가하기</h3>
           <div class="evals" id="evals"></div>
@@ -566,6 +571,27 @@ h3.sub::before{content:"";width:12px;height:12px;background:var(--pop);clip-path
   </div>
 </section>
 </main>
+
+<style>
+.chat{gap:10px}
+.chat-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;justify-content:space-between}
+.chat-top b{font-family:var(--f-display);font-weight:400;font-size:20px}
+.msgs{display:flex;flex-direction:column;gap:10px;max-height:560px;overflow:auto;padding-right:4px}
+.msg{border-radius:14px;padding:10px 14px;font-size:15.5px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.model{background:var(--surface-2);border:1px solid var(--line)}
+.msg.model::before{content:"AI의 답";display:block;font-size:12.5px;color:var(--accent-ink);font-weight:700;margin-bottom:2px}
+details.msg.user{background:var(--pop-soft);padding:8px 14px}
+details.msg.user summary{cursor:pointer;font-size:14px;color:var(--pop-ink);font-weight:700;white-space:normal}
+.msg.wait{color:var(--muted);background:var(--surface-2);border:1px dashed var(--line)}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
+.privacy{font-size:13.5px;color:var(--muted);background:var(--surface-2);border-radius:10px;padding:6px 10px}
+</style>
+<div class="card chat" id="chatCard" hidden>
+  <div class="chat-top"><b>AI와 나눈 대화</b><button class="btn ghost sm" id="chatNew" type="button">새 대화 시작</button></div>
+  <p class="privacy">바로 묻기는 Google Gemini(무료 등급)로 보내져요. 학생 이름, 사진, 연락처 같은 개인정보는 쓰지 마세요. 대화 내용은 연구자에게 저장되지 않아요.</p>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <p class="note" id="chatStatus"></p>
+</div>
 
 <style>
 .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:15.5px;transition:.25s;pointer-events:none;z-index:30;max-width:calc(100% - 32px);text-align:center}
@@ -912,7 +938,7 @@ function refresh(){
   if(st.track==="fix")renderFix();else renderApp();
   renderDiagScope();compose();renderAnatomy();renderVersus();
   const ok=ready();
-  $("go1").setAttribute("aria-disabled",!ok);
+  $("go1").setAttribute("aria-disabled",!ok);if($("ask1"))$("ask1").setAttribute("aria-disabled",!ok);
   $("go1Note").textContent=ok?"질문이 준비됐어요. 복사해서 AI에 붙여넣어 보세요.":(st.track==="fix"?"①에서 막힌 곳을 하나 골라 주세요.":"①에서 만들 웹앱 종류를 하나 골라 주세요.");
   $("q1Note").textContent=ok?"[ ] 표시가 남아 있으면 내 상황으로 바꿔 써 주세요. 상자 안에서 자유롭게 고칠 수 있어요.":"지금은 예시 질문이에요. ①에서 하나를 고르면 내 질문으로 바뀌어요.";
   $("say1").innerHTML=!ok?"하나씩 골라 보세요. 고를 때마다 질문 상자가 <b>저절로</b> 자라요!"
@@ -947,15 +973,18 @@ document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>{st.level=b.dataset.
 ["toolInput","detail","appTopic","appGoal"].forEach(id=>$(id).addEventListener("input",()=>{if(id==="toolInput")renderFix();compose();renderVersus()}));
 $("q1").addEventListener("input",()=>{if(ready())st.q1Dirty=true});
 $("regen").onclick=()=>{compose(true);toast(ready()?"질문을 처음 상태로 되돌렸어요.":"예시 질문이에요. ①에서 골라 주세요.")};
-$("go1").onclick=()=>{
+function step1Act(mode){
   if(!ready()){toast($("go1Note").textContent);$("lens1").scrollIntoView({behavior:smooth()});return}
   const q=$("q1").value.trim();if(!q){toast("질문 상자가 비어 있어요.");return}
   if(st.track==="fix"&&st.scope===3&&!$("detail").value.trim()){toast("‘내 방법 점검’을 골랐다면 내가 생각한 방법을 ‘더 알려 줄 상황’에 적어 주세요.");$("detail").focus();return}
   if(st.track==="app"&&st.scope===3&&!$("detail").value.trim()){toast("더하고 싶은 기능 한 가지를 ‘더 알려 줄 상황’에 적어 주세요.");$("detail").focus();return}
-  logEvent("q",st.track==="fix"?{t:"f",s:st.sit,x:st.diag,p:st.scope}:{t:"a",a:st.app,g:st.stage,x:st.diag,p:st.scope});
-  copyText(q,$("q1"),"질문을 복사했어요! AI의 새 대화창에 붙여넣어 보세요.");
+  if(mode==="app"&&!askReady(true))return;
+  logEvent("q",Object.assign(st.track==="fix"?{t:"f",s:st.sit,x:st.diag,p:st.scope}:{t:"a",a:st.app,g:st.stage,x:st.diag,p:st.scope},{m:mode}));
+  if(mode==="app")askAI(q,true);else copyText(q,$("q1"),"질문을 복사했어요! AI의 새 대화창에 붙여넣어 보세요.");
   markDone(0);$("next1").hidden=false;
-};
+}
+$("go1").onclick=()=>step1Act("copy");
+$("ask1").onclick=()=>step1Act("app");
 
 /* ---------- 2장 ---------- */
 function renderStrats(){
@@ -971,15 +1000,19 @@ function renderStrats(){
   });
 }
 $("followBox").addEventListener("input",()=>{if(!$("followBox").value.trim()){st.fuPick=null;renderStrats()}});
-$("go2").onclick=()=>{
+function step2Act(mode){
   const box=$("followBox"),t=box.value.trim();
   if(!t){toast("위에서 문장을 하나 고르거나 직접 써 주세요.");return}
   if(/\[[^\]]+\]/.test(t)){toast("[ ] 표시가 남아 있어요. 그 자리를 내 상황으로 바꿔 써 주세요.");box.focus();const m=t.indexOf("[");try{box.setSelectionRange(m,t.indexOf("]",m)+1)}catch(e){}return}
+  if(mode==="app"&&!askReady(false))return;
   st.lastStrat=st.fuPick?st.fuPick[0]:-1;
-  logEvent("f",{s:st.fuPick?st.fuPick[0]:null});
-  copyText(t,box,"복사했어요! 처음 질문했던 AI 대화창에 이어서 붙여넣어 주세요.");
+  logEvent("f",{s:st.fuPick?st.fuPick[0]:null,m:mode});
+  if(mode==="app"){askAI(t,false);box.value="";st.fuPick=null;renderStrats()}
+  else copyText(t,box,"복사했어요! 처음 질문했던 AI 대화창에 이어서 붙여넣어 주세요.");
   markDone(1);
-};
+}
+$("go2").onclick=()=>step2Act("copy");
+$("ask2").onclick=()=>step2Act("app");
 $("toStep3").onclick=()=>markDone(1);
 
 /* ---------- 3장 ---------- */
@@ -990,11 +1023,15 @@ function renderVerify(){
     $("verifyBox").value=VERIFY[+b.dataset.i][2];$("verifyBox").focus();
   });
 }
-$("go3").onclick=()=>{
+function step3Act(mode){
   const t=$("verifyBox").value.trim();
   if(!t){toast("위에서 문장을 하나 고르거나 직접 써 주세요.");return}
-  logEvent("v");copyText(t,$("verifyBox"),"복사했어요! 같은 AI 대화창에 이어서 붙여넣어 주세요.");
-};
+  if(mode==="app"&&!askReady(false))return;
+  logEvent("v",{m:mode});
+  if(mode==="app")askAI(t,false);else copyText(t,$("verifyBox"),"복사했어요! 같은 AI 대화창에 이어서 붙여넣어 주세요.");
+}
+$("go3").onclick=()=>step3Act("copy");
+$("ask3").onclick=()=>step3Act("app");
 function renderEvals(){
   $("evals").innerHTML=EVALS.map((e,i)=>`<div class="ev"><b>${esc(e.n)}</b><p>${esc(e.q)}</p><div class="dots" role="group" aria-label="${esc(e.n)} 점수">${[1,2,3,4,5].map(v=>`<button type="button" data-e="${i}" data-v="${v}" aria-pressed="${st.ev[i]===v}" aria-label="${v}점">${v}</button>`).join("")}</div></div>`).join("");
   $("evals").querySelectorAll(".dots button").forEach(b=>b.onclick=()=>{st.ev[+b.dataset.e]=+b.dataset.v;renderEvals()});
@@ -1105,7 +1142,7 @@ function sendToSheet(kind, extra, dateStr) {
     code: LOG.code || "미입력",
     date: dateStr,
     kind: kind,
-    eventLabel: eventMap[kind] || kind,
+    eventLabel: (eventMap[kind] || kind).replace("복사", extra.m === "app" ? "바로묻기" : "복사"),
     trackLabel: trackLabel,
     targetLabel: targetLabel,
     diagLabel: diagLabel,
@@ -1163,6 +1200,7 @@ function renderRecord(){
     `3장 확인 질문: ${ev.filter(e=>e.k==="v").length}회`,
     `3장 도움 평가: ${evs.length}회 (평균 관련성 ${avg(0)} / 이해 가능성 ${avg(1)} / 유용성 ${avg(2)})`,
     ...evs.map((e,i)=>`  - 평가${i+1} (${e.d.slice(5).replace("-","/")}, ${e.t==="a"?"웹앱 만들기":"막힌 문제 해결"}, 직전 전략: ${e.s==null?"다시 묻기 없음":e.s===-1?"직접 씀":STRATS[e.s]?STRATS[e.s].t:"-"}): ${e.r.join("/")}${e.w?", 직접 해낸 것 적음":""}`),
+    `앱에서 바로 물은 횟수: ${ev.filter(e=>e.m==="app").length}회 (1장 ${qs.filter(e=>e.m==="app").length} / 2장 ${fu.filter(e=>e.m==="app").length} / 3장 ${ev.filter(e=>e.k==="v"&&e.m==="app").length})`,
     `수업 전 확인표: ${chk} / ${CHECKS.length}개`,
     `주로 쓴 AI: ${LOG.ai.length?LOG.ai.join(", "):"(아직 고르지 않음)"}`
   ].join("\n");
@@ -1192,6 +1230,59 @@ $("clearRec").onclick=()=>{
   LOG.ev=[];saveLog();renderRecord();toast("사용 기록을 지웠어요. 참여 코드는 그대로 두었어요.");
 };
 
+
+/* ---------- AI에게 바로 묻기 (같은 Apps Script 주소로 action:"ask"를 보내요) ---------- */
+const API_URL=GAS_WEBAPP_URL;
+const API_ON=/^https:\/\/script\.google\.com\/macros\/s\/[^\/]+\/exec$/.test(API_URL);
+const CKEY="ai-question-guide-chat";
+let CHAT=[],asking=false;
+try{const c=JSON.parse(sessionStorage.getItem(CKEY));if(Array.isArray(c))CHAT=c.filter(m=>m&&(m.role==="user"||m.role==="model")&&typeof m.text==="string")}catch(e){}
+function saveChat(){try{sessionStorage.setItem(CKEY,JSON.stringify(CHAT))}catch(e){}}
+function tidy(t){return String(t).replace(/^#{1,6}\s*/gm,"").replace(/\*\*(.+?)\*\*/g,"$1").replace(/^\s*[\*\-]\s+/gm,"• ")}
+function renderChat(wait){
+  const box=$("msgs");box.innerHTML="";
+  CHAT.forEach((m,i)=>{
+    if(m.role==="user"){const d=document.createElement("details");d.className="msg user";const s=document.createElement("summary");
+      s.textContent=i===0?"내가 보낸 질문 (눌러서 보기)":"내가 보낸 말: "+m.text.slice(0,40)+(m.text.length>40?"…":"");d.appendChild(s);d.appendChild(document.createTextNode(m.text));box.appendChild(d)}
+    else{const p=document.createElement("div");p.className="msg model";p.textContent=tidy(m.text);box.appendChild(p)}
+  });
+  if(wait){const w=document.createElement("div");w.className="msg wait";w.textContent="AI가 답을 쓰고 있어요. 잠시만 기다려 주세요…";box.appendChild(w)}
+  $("chatCard").hidden=!API_ON||(!CHAT.length&&!wait);
+  box.scrollTop=box.scrollHeight;
+}
+function askReady(first){
+  if(!API_ON){toast("바로 묻기가 아직 연결되지 않았어요. 복사해서 쓰는 AI에 붙여넣어 주세요.");return false}
+  if(asking){toast("AI가 아직 답을 쓰고 있어요.");return false}
+  if(!/^T\d{2}$/.test(LOG.code)){toast("바로 묻기는 참여 코드를 적어야 쓸 수 있어요. 참여 기록에서 코드를 적어 주세요.");location.hash="record";setTimeout(()=>$("pcode").focus(),300);return false}
+  if(!first&&!CHAT.length){toast("앱에서 1장 질문을 먼저 보내야 이어서 물을 수 있어요. 다른 AI에 물었다면 복사해서 그 대화창에 붙여넣어 주세요.");return false}
+  return true;
+}
+const ERR={quota:"오늘 쓸 수 있는 무료 사용량이 끝났어요. 질문을 복사해서 평소 쓰는 AI에 붙여넣어 주세요.",limit:"오늘 바로 묻기를 많이 쓰셨어요. 내일 다시 쓰거나, 복사해서 다른 AI에 붙여넣어 주세요.",
+  no_key:"연구자가 AI 연결을 아직 마치지 않았어요. 복사 방식으로 써 주세요.",not_allowed:"이 참여 코드는 등록되어 있지 않아요. 코드를 다시 확인해 주세요.",blocked:"AI가 이 질문에는 답하지 않았어요. 표현을 바꿔 다시 물어봐 주세요.",
+  too_long:"대화가 너무 길어졌어요. ‘새 대화 시작’을 누르고 다시 물어봐 주세요."};
+async function askAI(text,fresh){
+  if(fresh)CHAT=[];
+  CHAT.push({role:"user",text});asking=true;renderChat(true);$("chatStatus").textContent="";
+  const slot=document.querySelector(".view:not([hidden]) .chat-slot");if(slot)setTimeout(()=>$("chatCard").scrollIntoView({behavior:smooth(),block:"nearest"}),50);
+  try{
+    const r=await fetch(API_URL,{method:"POST",body:JSON.stringify({action:"ask",code:LOG.code,messages:CHAT})});
+    const j=await r.json();
+    if(j.ok&&j.text){CHAT.push({role:"model",text:j.text});$("chatStatus").textContent="답을 읽고 아쉬운 점이 있으면 2장에서 다시 물어요. 답이 맞는지는 3장에서 확인해요."}
+    else{CHAT.pop();$("chatStatus").textContent=ERR[j.error]||"AI의 답을 받지 못했어요. 잠시 뒤 다시 누르거나 복사 방식으로 써 주세요.";toast($("chatStatus").textContent)}
+  }catch(e){CHAT.pop();$("chatStatus").textContent="인터넷 연결이 불안정해 AI에게 보내지 못했어요. 잠시 뒤 다시 눌러 주세요.";toast($("chatStatus").textContent)}
+  asking=false;saveChat();renderChat(false);
+  if(!CHAT.length&&$("chatStatus").textContent){$("chatCard").hidden=false}
+}
+$("chatNew").onclick=()=>{if(asking)return;CHAT=[];saveChat();renderChat(false);$("chatStatus").textContent="";toast("대화를 비웠어요. 1장에서 새 질문을 보내 주세요.");location.hash="step1"};
+function placeChat(v){const slot=document.querySelector('.chat-slot[data-for="'+v+'"]');if(slot&&$("chatCard").parentNode!==slot)slot.appendChild($("chatCard"))}
+if(API_ON){
+  document.querySelectorAll(".api-only").forEach(b=>b.hidden=false);
+  $("go1").className="btn ghost";$("go1").textContent="복사해서 다른 AI에 붙여넣기";
+  $("go2").className="btn ghost";$("go2").textContent="복사해서 다른 AI에 붙여넣기";$("go3").textContent="복사하기";
+  $("modePill").innerHTML="<i></i>이 화면에서 바로 AI(Gemini)에게 물을 수 있어요. 복사해서 평소 쓰는 AI에 붙여넣어도 돼요";
+  renderChat(false);
+}
+
 /* ---------- 홈페이지 화면 전환·그림·글자 크기 ---------- */
 const VIEWS=["home","ready","step1","step2","step3","help","record"];
 function fillMascots(){
@@ -1213,6 +1304,7 @@ function route(){
   if(pendingAnchor&&$(pendingAnchor)){const t=$(pendingAnchor);pendingAnchor=null;setTimeout(()=>t.scrollIntoView({behavior:smooth(),block:"start"}),30)}
   else window.scrollTo(0,0);
   if(v==="record")renderRecord();
+  if(API_ON&&/^step[123]$/.test(v))placeChat(v);
 }
 document.querySelectorAll("a[data-anchor]").forEach(a=>a.addEventListener("click",()=>{pendingAnchor=a.dataset.anchor;if(location.hash===a.getAttribute("href"))route()}));
 window.addEventListener("hashchange",route);
